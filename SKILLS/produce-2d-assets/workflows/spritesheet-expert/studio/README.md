@@ -39,12 +39,12 @@ to resume. Completed runs retain their reviewed head when reopened.
 From the installed skill directory, the same operations are available to an agent:
 
 ```powershell
-python scripts/manage_studio_workspace.py create --workspace X:/art-workspaces/blackflag --name "Black Flag"
-python scripts/manage_studio_workspace.py inspect --workspace X:/art-workspaces/blackflag
-python scripts/manage_studio_workspace.py import --workspace X:/art-workspaces/blackflag --source returned.png --collection Heraldry --job-id studio-JOB_ID
-python scripts/manage_studio_workspace.py run --workspace X:/art-workspaces/blackflag --run-id RUN_ID --models none
-python scripts/manage_studio_workspace.py export --workspace X:/art-workspaces/blackflag --run-id RUN_ID --draft
-python scripts/serve_item_studio.py --workspace X:/art-workspaces/blackflag
+python scripts/manage_studio_workspace.py create --workspace "$HOME/art-workspaces/sample" --name "Sample"
+python scripts/manage_studio_workspace.py inspect --workspace "$HOME/art-workspaces/sample"
+python scripts/manage_studio_workspace.py import --workspace "$HOME/art-workspaces/sample" --source returned.png --collection Heraldry --job-id studio-JOB_ID
+python scripts/manage_studio_workspace.py run --workspace "$HOME/art-workspaces/sample" --run-id RUN_ID --models none
+python scripts/manage_studio_workspace.py export --workspace "$HOME/art-workspaces/sample" --run-id RUN_ID --draft
+python scripts/serve_item_studio.py --workspace "$HOME/art-workspaces/sample"
 ```
 
 Use `handoff --file operation.json` for `{ "kind": "add", "job": ... }` or
