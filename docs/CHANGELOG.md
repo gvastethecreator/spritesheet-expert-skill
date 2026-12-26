@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Open or drop a run folder in Delivery Lab. Inspect verified sprites side by side, trace them to their source and compare their pivots. Draft checks stay separate from approval.
+- Compare six punch frames on the project site and pick a job to see its output and commands.
+- Bundle Instrument Sans and Martian Mono with the shared dark and light review themes.
+
 ## 2026-10-31
 
 - Retired the `v2/` rewrite. Its `spritesheet-expert` skill duplicated the name of the catalog skill in `SKILLS/`, so `v2/`, its tests and its demo assets in `docs/assets/v2/` are removed. The six skills in `SKILLS/` are the only published skills.

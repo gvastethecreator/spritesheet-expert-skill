@@ -10,7 +10,7 @@ All review tools that the skill generates use one visual system. The source is
   Do not link a stylesheet. Do not use remote URLs.
 - The artifact (stage, canvas, or item) gets the most space. Controls and
   evidence stay at the edges.
-- Dark theme is the default. The light theme follows `prefers-color-scheme`.
+- Dark theme is the default. The toggle saves an explicit choice.
   `data-theme="light"` or `data-theme="dark"` on `<html>` overrides it.
 - Pixel art is shown with nearest sampling and integer zoom only.
 
@@ -24,7 +24,7 @@ All review tools that the skill generates use one visual system. The source is
 | Accent (one only) | `--accent`, `--accent-ink`, `--accent-soft` |
 | Status | `--ok`, `--warn`, `--bad` |
 | Review mattes | `--checker-a`, `--checker-b`, `--checker-size`, `--matte-black`, `--matte-gray` (`#808080`), `--matte-white` |
-| Type | `--font-ui` (system sans), `--font-mono` (numbers, ids, readouts) |
+| Type | `--font-ui` (Instrument Sans), `--font-mono` (Martian Mono) |
 | Shape | `--radius`, `--radius-lg` |
 
 Use the tokens. Do not add new color values in a tool.
@@ -79,7 +79,9 @@ Do not edit these files. After a change to `tool_theme.py`, run
 `pnpm run sync:theme`. It also updates the curator and the motion reference
 review. `pnpm run validate` fails when any copy is out of sync.
 
-`studio/styles.css` holds Studio layout only. Its legacy button classes
+The theme embeds the two WOFF2 files under `spritecore/fonts/` so a copied page still works offline.
+
+`studio/styles.css` holds the Studio and Delivery Lab layouts. Its legacy button classes
 (`primary-button`, `secondary-button`, `quiet-button`) map onto the shared
 button look. `studio/matte.js` paints the four standard mattes on a canvas from
 the same tokens; Process a sheet and Delivery Lab use it.

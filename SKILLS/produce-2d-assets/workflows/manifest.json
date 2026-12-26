@@ -666,12 +666,12 @@
     {
       "source": "SKILLS/spritesheet-expert/scripts/curator/curator.css",
       "path": "spritesheet-expert/scripts/curator/curator.css",
-      "sha256": "1b817cd7b09204a765ae2fd577965b600d4ca64560d1900984d5cb50f30e7ad4"
+      "sha256": "865f3ec6553a594c665e88c4406d72768fd9a524e2741da102c6d484b5787ee9"
     },
     {
       "source": "SKILLS/spritesheet-expert/scripts/curator/curator.js",
       "path": "spritesheet-expert/scripts/curator/curator.js",
-      "sha256": "4031ffba0db353ffc27111d2f23ecf59dbbb7e3d1102da326d9c4cc8d68b8e62"
+      "sha256": "31fa502c29897f32b7e170c84de7778eb739e64872f2fa1468b455b7762eca60"
     },
     {
       "source": "SKILLS/spritesheet-expert/scripts/curator/index.html",
@@ -731,7 +731,7 @@
     {
       "source": "SKILLS/spritesheet-expert/scripts/motion-reference-review/index.html",
       "path": "spritesheet-expert/scripts/motion-reference-review/index.html",
-      "sha256": "8566229214c0eafe5afea34bef42b3547dadcdc53a60eccf0143c7678178806d"
+      "sha256": "833585db6084d6ec8d6bcb8b81a8e8222e4425da78b08cb73a75f7e444f4dd66"
     },
     {
       "source": "SKILLS/spritesheet-expert/scripts/prepare_grok_video_animation.py",
@@ -879,6 +879,26 @@
       "sha256": "2a5c412cc044a48d2213c9c5b77637caf4c53a765dfc50212874d6e76a673e8b"
     },
     {
+      "source": "SKILLS/spritesheet-expert/scripts/spritecore/fonts/instrument-sans-OFL.txt",
+      "path": "spritesheet-expert/scripts/spritecore/fonts/instrument-sans-OFL.txt",
+      "sha256": "c27a3c53c3beed7f5c26853afa15991478ff7145d3754a36b0382f84e10c0d03"
+    },
+    {
+      "source": "SKILLS/spritesheet-expert/scripts/spritecore/fonts/instrument-sans.woff2",
+      "path": "spritesheet-expert/scripts/spritecore/fonts/instrument-sans.woff2",
+      "sha256": "2ee17598a98d8a59e4df8152d015bec9ab8e4d5672cc0ab42bef806b568e3971"
+    },
+    {
+      "source": "SKILLS/spritesheet-expert/scripts/spritecore/fonts/martian-mono-OFL.txt",
+      "path": "spritesheet-expert/scripts/spritecore/fonts/martian-mono-OFL.txt",
+      "sha256": "bd7d799f6a67b704f9546422ee83d69b4dc5e4ae289d5eabc22581251dd7150a"
+    },
+    {
+      "source": "SKILLS/spritesheet-expert/scripts/spritecore/fonts/martian-mono.woff2",
+      "path": "spritesheet-expert/scripts/spritecore/fonts/martian-mono.woff2",
+      "sha256": "d0be3a78a854bcea53a9dc26b6620ba322eaa515ccbd92bb4b6ec20a3c91b291"
+    },
+    {
       "source": "SKILLS/spritesheet-expert/scripts/spritecore/image_ops.py",
       "path": "spritesheet-expert/scripts/spritecore/image_ops.py",
       "sha256": "6c8b6b2ffa2f20061570d3ce82b40565256a1db9bc03ec6dbd47197770efb4e6"
@@ -981,7 +1001,7 @@
     {
       "source": "SKILLS/spritesheet-expert/scripts/spritecore/tool_theme.py",
       "path": "spritesheet-expert/scripts/spritecore/tool_theme.py",
-      "sha256": "92c12ce5aa2a65dd09a63e3269b02bd0591ba3262476d191f19f88b25644653b"
+      "sha256": "3bb24c92a2ea5f3e054796f433aa9df73ff157cdc985f6eab510a0e6ccf29709"
     },
     {
       "source": "SKILLS/spritesheet-expert/scripts/spritecore/video_animation.py",
@@ -1036,7 +1056,7 @@
     {
       "source": "SKILLS/spritesheet-expert/studio/DELIVERY-LAB.md",
       "path": "spritesheet-expert/studio/DELIVERY-LAB.md",
-      "sha256": "a97b9d3ae45ec1cc1b96645da0db7237bee69a6f2d02c2e1404a02b24c82933b"
+      "sha256": "8f4541290e76abc27282d29cba7c6fd923bf58a030ae3648ba81ac3200a32f7d"
     },
     {
       "source": "SKILLS/spritesheet-expert/studio/README.md",
@@ -1061,12 +1081,12 @@
     {
       "source": "SKILLS/spritesheet-expert/studio/delivery-lab.html",
       "path": "spritesheet-expert/studio/delivery-lab.html",
-      "sha256": "b4cbb2b3e0857bbcb33374ebe5b64b6bae95ad89217fd78f72aba2dd740b9663"
+      "sha256": "15ee8341df59e564b60a0174bb19840e68cb77e126d217e7f166717770739165"
     },
     {
       "source": "SKILLS/spritesheet-expert/studio/delivery-lab.js",
       "path": "spritesheet-expert/studio/delivery-lab.js",
-      "sha256": "913c08cbe945792fc28bf0d830b9c5238e1465a54e073043be07b767f56f081c"
+      "sha256": "7abc3cec769904b176ccfc0467e6c14388581e7cb1e8866ac7894798a981a26a"
     },
     {
       "source": "SKILLS/spritesheet-expert/studio/index.html",
@@ -1091,17 +1111,17 @@
     {
       "source": "SKILLS/spritesheet-expert/studio/styles.css",
       "path": "spritesheet-expert/studio/styles.css",
-      "sha256": "a2faabfbc08094f54f98f9da4fb79fa1789be2445ea5c2b820c2d121b7f41aad"
+      "sha256": "945346b50f5852f179c4d52678c40c32387e748da29d5a331b2072eea1e6a8f2"
     },
     {
       "source": "SKILLS/spritesheet-expert/studio/tool-theme.css",
       "path": "spritesheet-expert/studio/tool-theme.css",
-      "sha256": "c31eb6229a068ec0f0960c56ada306ba34e45c1cb70a61589247610acefc5e4c"
+      "sha256": "80478334f8a8f145067681b4e25b28d5b896ca46abdbfaaabea7bd65cfe6b075"
     },
     {
       "source": "SKILLS/spritesheet-expert/studio/tool-theme.js",
       "path": "spritesheet-expert/studio/tool-theme.js",
-      "sha256": "2397e23d2ada0123f3a9f8d2c3d4257fbcfa20db90cd7e73aec84ff32bca8b1b"
+      "sha256": "96cfbdfc9d920f8c03e3def00cb91b22e39716c06394dca8588e35de0fbf775e"
     },
     {
       "source": "SKILLS/spritesheet-expert/studio/workflows.json",

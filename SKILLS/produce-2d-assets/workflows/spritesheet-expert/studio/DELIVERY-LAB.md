@@ -14,9 +14,9 @@ Open the local Studio address printed by the command, then navigate to `/deliver
 
 ## Load the correct artifacts
 
-Select the complete run folder, not only `atlas.png`. Then explicitly select its active deterministic item manifest. A run may contain initial, segmented, classified and reviewed manifests; use the path identified by its `workflow.json` or the reviewed successor you intend to inspect. Do not assume the first manifest in the dropdown is the latest or approved one.
+Choose **Open run folder** or drop the whole run folder onto the page. A single supported manifest opens automatically. When several are present, pick the initial, segmented, classified or reviewed manifest you want. The header then lets you switch between them. Check `workflow.json` for the active manifest.
 
-Every atlas, source and crop must exist at the exact path relative to the selected manifest. Original file-byte SHA-256 values are compared before drawing. A missing file, wrong hash or invalid supported geometry blocks display. The viewer deliberately has no basename fallback: selecting a same-named image from another run is not sufficient.
+The Lab compares the SHA-256 of each atlas, source and crop at its exact path relative to the selected manifest. For the active manifest of a complete workflow it also checks the recorded input and stage files. Missing files, hash mismatches and invalid geometry block the preview. A same-named image elsewhere in the folder cannot replace the expected file.
 
 ## Four views
 
@@ -27,7 +27,9 @@ Every atlas, source and crop must exist at the exact path relative to the select
 | Placement | How does the native crop sit at its declared normalized pivot? | World footprint, collision shape, depth sorting or engine origin behavior |
 | Delivery | Which files match, which reviews remain, and does a supplied Python receipt match this snapshot? | Signed user identity or automatic visual acceptance |
 
-Use 1× for native-size inspection and 2×/4×/8× for edge inspection. Switch checker/black/gray/white backgrounds, hide overlays and step through the inventory with arrows. Amber identifies the selected frame; gray identifies reserved cells; the placement cross is the declared pivot. `source.bbox` is XYXY while `geometry.frame` is XYWH.
+Use 1× for native size or 2×/4×/8× for edges. Use `+` and `-` to zoom and drag to pan. Switch backgrounds or turn off **Frames and pivot** to inspect the pixels alone. Left and right arrows move between tabs when the tabs have focus and between sprites in the preview or shelf.
+
+Pink marks the selected frame. Gray boxes mark reserved cells. In Placement the line crosses every declared pivot. `source.bbox` is XYXY and `geometry.frame` is XYWH.
 
 ## Authoritative validation and receipt
 
@@ -40,7 +42,7 @@ python scripts/export_item_atlas.py --manifest <active-manifest.json> --output-d
 
 The validator prints JSON. Exit codes are 0 for pass, 2 for review required and 3 for invalid artifacts. Set `--max-texture-size` to the actual target limit. Add `--draft` only to permit unresolved review; it never bypasses corrupted hashes, missing pixels or invalid geometry.
 
-The Studio audit ZIP includes `qa/delivery-check.json`; the static runtime export includes `delivery-check.json`. Delivery Lab automatically looks for those names beside the selected manifest root, or accepts a separately chosen receipt. It verifies the receipt contract, manifest hash, required recorded artifacts, artifact hashes and status consistency. A mismatching receipt is explicitly rejected. Receipts are unsigned technical evidence, not authentication.
+The Studio audit ZIP includes `qa/delivery-check.json`; the static runtime export includes `delivery-check.json`. Delivery Lab automatically looks for those names beside the selected manifest root, or accepts a separately chosen receipt. It verifies the receipt contract, manifest hash, required recorded artifacts, artifact hashes and status consistency. Use **Add receipt** in Delivery to load a separate JSON file. A receipt from another manifest is rejected. A draft stays marked for review even if its technical status is `pass`. Receipts are unsigned technical evidence, not authentication.
 
 `Download inspection record` exports `item-browser-inspection-v1`. It records browser file identity checks and the supplied receipt status. It is **not** an `item-review-v1` approval document and cannot substitute for Python pixel-ownership validation.
 

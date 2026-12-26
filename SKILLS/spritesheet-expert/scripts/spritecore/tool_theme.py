@@ -6,37 +6,40 @@ toggle) at build time. Pages stay single-file and never link remote assets.
 
 from __future__ import annotations
 
-TOOL_CSS = """
+from base64 import b64encode
+from pathlib import Path
+
+
+def _font(family: str, filename: str, weight: str) -> str:
+    # Generated review pages must still work when copied away from the skill.
+    data = b64encode((Path(__file__).parent / "fonts" / filename).read_bytes()).decode("ascii")
+    return (f'@font-face {{ font-family:"{family}"; font-weight:{weight}; font-display:swap; '
+            f'src:url(data:font/woff2;base64,{data}) format("woff2"); }}\n')
+
+
+TOOL_CSS = _font("Instrument Sans", "instrument-sans.woff2", "400 700") + _font(
+    "Martian Mono", "martian-mono.woff2", "300 700"
+) + """
 :root {
   color-scheme: dark;
-  --bg:#111; --surface:#181818; --raised:#202020; --sunken:#0b0b0b;
-  --line:#303030; --line-strong:#474747; --ink:#ebebeb; --muted:#9a9a9a; --faint:#6c6c6c;
-  --accent:#d4d4d4; --accent-ink:#111; --accent-soft:#ffffff14;
-  --ok:#5fbf83; --warn:#e2b443; --bad:#ef6a5f;
-  --checker-a:#2a2a2a; --checker-b:#363636; --checker-size:16px;
+  --bg:#111; --surface:#181818; --raised:#202020; --deep:#0b0b0b;
+  --line:#2c2c2c; --line-strong:#474747; --ink:#f2f0ef; --dim:#a8a5a3; --faint:#888;
+  --hot:#ff4dd8; --accent-ink:#111; --accent-soft:#ffffff14;
+  --wait:#e8b04b; --bad:#ff7565;
+  --sunken:var(--deep); --muted:var(--dim); --accent:var(--hot); --warn:var(--wait); --ok:var(--ink);
+  --checker-a:#2a2a2a; --checker-b:#363636; --checker-size:12px;
   --matte-black:#000; --matte-gray:#808080; --matte-white:#fff;
   --scroll-track:var(--sunken);
   --radius:4px; --radius-lg:6px;
-  --font-ui:ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-mono:ui-monospace, "SF Mono", "Cascadia Mono", Consolas, monospace;
+  --font-ui:"Instrument Sans", system-ui, sans-serif;
+  --font-mono:"Martian Mono", ui-monospace, monospace;
 }
 :root[data-theme="light"] {
   color-scheme: light;
-  --bg:#f4f4f4; --surface:#fbfbfb; --raised:#ffffff; --sunken:#e8e8e8;
-  --line:#d9d9d9; --line-strong:#b9b9b9; --ink:#1b1b1b; --muted:#5e5e5e; --faint:#8b8b8b;
-  --accent:#444; --accent-ink:#ffffff; --accent-soft:#00000014;
-  --ok:#23824a; --warn:#9a6a00; --bad:#c2392f;
-  --checker-a:#dcdcdc; --checker-b:#f2f2f2;
-}
-@media (prefers-color-scheme: light) {
-  :root:not([data-theme="dark"]) {
-    color-scheme: light;
-    --bg:#f4f4f4; --surface:#fbfbfb; --raised:#ffffff; --sunken:#e8e8e8;
-    --line:#d9d9d9; --line-strong:#b9b9b9; --ink:#1b1b1b; --muted:#5e5e5e; --faint:#8b8b8b;
-    --accent:#444; --accent-ink:#ffffff; --accent-soft:#00000014;
-    --ok:#23824a; --warn:#9a6a00; --bad:#c2392f;
-    --checker-a:#dcdcdc; --checker-b:#f2f2f2;
-  }
+  --bg:#ededed; --surface:#f5f5f5; --raised:#fff; --deep:#dcdcdc;
+  --line:#c4c4c4; --line-strong:#aaa; --ink:#161616; --dim:#565452; --faint:#696969;
+  --hot:#b8008f; --accent-ink:#fff; --accent-soft:#00000014;
+  --wait:#7d5200; --bad:#b3261a;
 }
 * { box-sizing:border-box; scrollbar-width:thin; scrollbar-color:var(--line) var(--scroll-track); }
 *::-webkit-scrollbar { width:10px; height:10px; }
@@ -137,7 +140,7 @@ THEME_SCRIPT = """
   const root = document.documentElement;
   const button = document.getElementById('theme-toggle');
   const key = 'sprite-tools-theme';
-  const effective = () => root.dataset.theme || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+  const effective = () => root.dataset.theme || 'dark';
   const label = () => { if (button) button.setAttribute('aria-label', `Switch to ${effective() === 'dark' ? 'light' : 'dark'} theme`); };
   try { const saved = localStorage.getItem(key); if (saved === 'light' || saved === 'dark') root.dataset.theme = saved; } catch (_error) {}
   label();

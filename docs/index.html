@@ -1,365 +1,253 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Spritesheet Expert</title>
-<meta name="description" content="Six agent skills that turn generated 2D game art into checked assets: item atlases, animation rows, tilesets, static props, backgrounds, UI kits, mockups and multi-family packs, each with provenance and proof.">
-<meta name="color-scheme" content="light dark">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='1' y='1' width='6' height='6' rx='2' fill='%23c8613f'/%3E%3Crect x='9' y='1' width='6' height='6' rx='2' fill='%235b7fa8'/%3E%3Crect x='1' y='9' width='6' height='6' rx='2' fill='%235b7fa8'/%3E%3Crect x='9' y='9' width='6' height='6' rx='2' fill='%23c8613f'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<style>
-:root {
-  --bg:#eee9e1; --paper:#f8f5ef; --raised:#fffdf9; --ink:#2b2622; --muted:#6c6259; --line:#ddd4c6; --line2:#c9bdac;
-  --clay:#c8613f; --clay-ink:#fff8f2; --blue:#4f749e; --soft:#c8613f1f;
-  --ok:#3f7d4e; --warn:#a2701d; --bad:#b0412f; --stage:#e6dfd3; --code:#2b2622; --code-ink:#f3ece2;
-  --display:"Bricolage Grotesque",ui-sans-serif,system-ui,sans-serif; --sans:ui-sans-serif,system-ui,"Segoe UI",sans-serif;
-  --mono:"JetBrains Mono",ui-monospace,Consolas,monospace; --r:18px;
-}
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
-  --bg:#1b1917; --paper:#232120; --raised:#2b2826; --ink:#efe8de; --muted:#a99f94; --line:#3a3532; --line2:#524b45;
-  --clay:#e07a56; --clay-ink:#1b1917; --blue:#8fb0d6; --soft:#e07a5626; --ok:#79b98a; --warn:#d9a54e; --bad:#ec7a66;
-  --stage:#2f2b28; --code:#121110; --code-ink:#efe8de; } }
-:root[data-theme="dark"] {
-  --bg:#1b1917; --paper:#232120; --raised:#2b2826; --ink:#efe8de; --muted:#a99f94; --line:#3a3532; --line2:#524b45;
-  --clay:#e07a56; --clay-ink:#1b1917; --blue:#8fb0d6; --soft:#e07a5626; --ok:#79b98a; --warn:#d9a54e; --bad:#ec7a66;
-  --stage:#2f2b28; --code:#121110; --code-ink:#efe8de; }
-* { box-sizing:border-box; }
-[hidden] { display:none !important; }
-html { scroll-behavior:smooth; }
-body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.6 var(--sans); }
-img { max-width:100%; display:block; }
-a { color:inherit; }
-:focus-visible { outline:3px solid var(--blue); outline-offset:3px; border-radius:6px; }
-.wrap { width:min(1160px, 100% - 32px); margin-inline:auto; }
-code, pre { font-family:var(--mono); }
-:not(pre) > code { font-size:.88em; padding:.1em .4em; border-radius:6px; background:var(--soft); }
-
-/* header */
-.top { position:sticky; top:0; z-index:10; background:color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter:blur(10px); border-bottom:1px solid var(--line); }
-.top .wrap { display:flex; align-items:center; gap:20px; min-height:60px; }
-.mark { display:flex; align-items:center; gap:10px; font:700 17px var(--display); text-decoration:none; }
-.mark i { display:grid; grid-template-columns:repeat(2, 9px); gap:3px; }
-.mark i b { width:9px; height:9px; border-radius:3px; background:var(--clay); }
-.mark i b:nth-child(2), .mark i b:nth-child(3) { background:var(--blue); }
-.top nav { display:flex; gap:4px; margin-left:auto; overflow-x:auto; }
-.top nav a { padding:8px 12px; border-radius:999px; color:var(--muted); text-decoration:none; font-size:14px; white-space:nowrap; }
-.top nav a:hover { color:var(--ink); background:var(--soft); }
-.theme { border:1px solid var(--line); background:var(--paper); color:var(--ink); width:38px; height:38px; border-radius:50%; cursor:pointer; flex:none; }
-
-/* type */
-h1, h2, h3 { font-family:var(--display); line-height:1.08; letter-spacing:-.02em; margin:0; }
-h1 { font-size:clamp(40px, 6.4vw, 76px); font-weight:700; }
-h2 { font-size:clamp(30px, 4vw, 46px); font-weight:700; }
-h3 { font-size:21px; font-weight:700; }
-.lede { font-size:clamp(17px, 1.6vw, 20px); color:var(--muted); max-width:58ch; }
-.eyebrow { font:600 12px var(--mono); letter-spacing:.12em; text-transform:uppercase; color:var(--clay); margin:0 0 14px; }
-section { padding:96px 0; }
-section + section { border-top:1px solid var(--line); }
-.head { display:grid; gap:14px; max-width:760px; margin-bottom:40px; }
-
-/* buttons */
-.btn { display:inline-flex; align-items:center; gap:8px; min-height:46px; padding:0 20px; border-radius:999px; border:1px solid var(--line2); background:var(--paper); color:var(--ink); text-decoration:none; font-weight:600; }
-.btn.primary { background:var(--clay); border-color:var(--clay); color:var(--clay-ink); }
-.btn:hover { filter:brightness(1.04); transform:translateY(-1px); }
-
-/* hero */
-.hero { padding:72px 0 88px; }
-.hero .wrap { display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, 1.08fr); gap:56px; align-items:center; }
-.hero .copy { display:grid; gap:24px; }
-.cta { display:flex; flex-wrap:wrap; gap:12px; }
-.facts { display:flex; flex-wrap:wrap; gap:8px 18px; color:var(--muted); font:13px var(--mono); padding:0; margin:0; list-style:none; }
-.facts li::before { content:"● "; color:var(--clay); }
-.card { background:var(--paper); border:1px solid var(--line); border-radius:var(--r); }
-.show { padding:14px; display:grid; gap:12px; }
-.show .term { margin-top:0; }
-.caption { color:var(--muted); font-size:13px; margin:0; }
-
-/* skills */
-.steps { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:10px; }
-.step { text-align:left; padding:18px; border-radius:14px; border:1px solid var(--line); background:var(--paper); color:var(--ink); cursor:pointer; display:grid; gap:6px; align-content:start; font:inherit; }
-.step b { font:600 13px var(--mono); color:var(--clay); }
-.step span { color:var(--muted); font-size:14px; line-height:1.45; }
-.step[aria-selected="true"] { border-color:var(--ink); box-shadow:inset 0 0 0 1px var(--ink); background:var(--raised); }
-.term { margin-top:14px; border-radius:14px; background:var(--code); color:var(--code-ink); padding:20px 22px; overflow-x:auto; font-size:14px; line-height:1.65; }
-.term .c { color:#a99f94; }
-.term .k { color:#f0a27f; }
-
-/* lanes */
-.grid2 { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:18px; }
-.tile { padding:18px; display:grid; gap:12px; align-content:start; }
-.tile p { margin:0; color:var(--muted); font-size:15px; }
-.tile .label { font:600 12px var(--mono); letter-spacing:.06em; text-transform:uppercase; }
-.label code { text-transform:none; letter-spacing:0; }
-
-/* examples */
-.stage { background:var(--stage); border-radius:12px; padding:12px; display:grid; place-items:center; }
-.stage img { border-radius:6px; }
-.show > img { margin-inline:auto; border-radius:10px; }
-.strip { display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:center; }
-.strip img { height:96px; width:auto; }
-.pair { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:12px; }
-.pair figure { margin:0; display:grid; gap:6px; }
-.pair figcaption { color:var(--muted); font:12px var(--mono); }
-.note { color:var(--muted); font-size:14px; margin:28px 0 0; max-width:70ch; }
-
-/* rules */
-.flow { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:10px; }
-.flow div { padding:16px; border-radius:14px; background:var(--paper); border:1px solid var(--line); font-size:14px; color:var(--muted); }
-.flow b { display:block; color:var(--ink); font:600 13px var(--mono); margin-bottom:4px; }
-
-/* install */
-.install { display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, 1.2fr); gap:40px; align-items:start; }
-.reqs { display:grid; gap:10px; padding:0; margin:20px 0 0; list-style:none; color:var(--muted); }
-.reqs b { color:var(--ink); }
-footer { padding:40px 0 56px; color:var(--muted); font-size:14px; border-top:1px solid var(--line); }
-footer .wrap { display:flex; flex-wrap:wrap; gap:12px 24px; justify-content:space-between; }
-
-@media (max-width: 920px) {
-  .hero .wrap, .install, .grid2 { grid-template-columns:minmax(0, 1fr); }
-  .steps { grid-template-columns:repeat(2, minmax(0, 1fr)); }
-  .flow { grid-template-columns:minmax(0, 1fr); }
-  section { padding:64px 0; }
-  .top nav a:not(.keep) { display:none; }
-}
-@media (max-width: 560px) {
-  .top nav a[href^="https"] { display:none; }
-  .steps { grid-template-columns:minmax(0, 1fr); }
-}
-@media (prefers-reduced-motion: reduce) { * { transition:none !important; scroll-behavior:auto !important; } .btn:hover { transform:none; } }
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Spritesheet Expert</title>
+  <meta name="description" content="Six agent skills that turn generated 2D game art into checked assets: item atlases, animation rows, tilesets, static props, backgrounds, UI kits, mockups and multi-family packs, each with provenance and proof.">
+  <meta name="color-scheme" content="dark light">
+  <link rel="icon" href="assets/v2/mark.svg">
+  <link rel="stylesheet" href="assets/v2/site.css">
+  <script defer src="assets/v2/site.js"></script>
 </head>
-<body>
-<header class="top">
-  <div class="wrap">
-    <a class="mark" href="#top" aria-label="Spritesheet Expert home"><i aria-hidden="true"><b></b><b></b><b></b><b></b></i>Spritesheet Expert</a>
+<body id="top">
+  <header>
+    <a class="brand" href="#top">
+      <svg width="30" height="26" viewBox="0 0 30 26" aria-hidden="true">
+        <path d="M0 24.5h30" stroke="currentColor" stroke-width="2"/>
+        <path d="M2 8h6v13H2zM12 4h6v17h-6z" fill="currentColor"/>
+        <path d="M22 11h6v10h-6z" fill="var(--hot)"/>
+      </svg>
+      Spritesheet Expert
+    </a>
     <nav aria-label="Sections">
-      <a href="#skills">Skills</a><a href="#lanes">Sprite lanes</a><a href="#examples">Examples</a><a href="#rules">Rules</a><a class="keep" href="#install">Install</a>
-      <a class="keep" href="https://github.com/gvastethecreator/spritesheet-expert-skill">GitHub</a>
+      <a href="#make">What it makes</a>
+      <a href="#rules">Rules</a>
+      <a href="#install">Install</a>
+      <a href="https://github.com/gvastethecreator/spritesheet-expert-skill">GitHub</a>
     </nav>
-    <button class="theme" id="theme" type="button" aria-label="Switch color theme">◐</button>
-  </div>
-</header>
-
-<main id="top">
-  <section class="hero" aria-labelledby="hero-title">
-    <div class="wrap">
-      <div class="copy">
-        <p class="eyebrow">Agent skills · 2D game assets</p>
-        <h1 id="hero-title">Generated art in. Checked game assets out.</h1>
-        <p class="lede">Six agent skills for 2D game art. An image model draws the art. The skills cut it out, register frames, pack atlases, validate each delivery and record where every source came from. They never paint replacement art.</p>
-        <div class="cta">
-          <a class="btn primary" href="#install">Install</a>
-          <a class="btn" href="https://github.com/gvastethecreator/spritesheet-expert-skill">View on GitHub</a>
-        </div>
-        <ul class="facts"><li>Python 3.11+</li><li>Pillow + jsonschema</li><li>no provider keys</li></ul>
-      </div>
-      <div class="card show">
-        <pre class="term"><span class="c"># loose items in, packed atlas and review page out</span>
-<span class="k">python</span> scripts/run_item_atlas_workflow.py items.png \
-  --output-dir runs/items --models none
-
-<span class="c"># which lane is this, and what is its final gate?</span>
-<span class="k">python</span> scripts/check_workflow.py \
-  --run-dir runs/items --describe</pre>
-        <p class="caption">Run from the installed <code>spritesheet-expert</code> folder. The final gate for this run is <code>validate_item_delivery.py</code>.</p>
-      </div>
-    </div>
-  </section>
-
-  <section id="skills" aria-labelledby="skills-title">
-    <div class="wrap">
-      <div class="head">
-        <p class="eyebrow">Skills</p>
-        <h2 id="skills-title">One skill per asset family.</h2>
-        <p class="lede">Use the narrowest skill that owns the asset. Each folder runs on its own. Pick one to see the command your agent runs and what it writes.</p>
-      </div>
-      <div class="steps" role="tablist" aria-label="Skills" id="steps"></div>
-      <pre class="term" id="term" role="tabpanel" aria-live="polite"></pre>
-    </div>
-  </section>
-
-  <section id="lanes" aria-labelledby="lanes-title">
-    <div class="wrap">
-      <div class="head">
-        <p class="eyebrow">Sprite lanes</p>
-        <h2 id="lanes-title">Four lanes, one final gate each.</h2>
-        <p class="lede"><code>spritesheet-expert</code> picks a lane from the source and the result you ask for, not from the file extension. Each lane ends at its own validator.</p>
-      </div>
-      <div class="grid2">
-        <div class="card tile">
-          <p class="label"><code>static-items</code> · gate <code>validate_item_delivery.py</code></p>
-          <h3>Irregular items</h3>
-          <p>Loose items on one sheet become separate items packed into atlas pages. Every visible pixel is assigned once, left pending or explicitly discarded. The packer never rotates or scales an item to fit.</p>
-        </div>
-        <div class="card tile">
-          <p class="label"><code>true-grid</code> · gate <code>validate_run.py</code></p>
-          <h3>Exact grids</h3>
-          <p>Exact slots or a non-animated variant set, such as a set of character poses. Fixed cells need a true grid; otherwise the source boxes are detected and inspected.</p>
-        </div>
-        <div class="card tile">
-          <p class="label"><code>animation</code> · gate <code>validate_run.py</code></p>
-          <h3>Animation rows and video frames</h3>
-          <p>Frames are registered to an explicit runtime cell and pivot. Existing videos go through frame selection first. Proof is playback, a contact sheet, onion skin and identity.</p>
-        </div>
-        <div class="card tile">
-          <p class="label"><code>tileset</code> · gate <code>validate_run.py</code></p>
-          <h3>Tiles and textures</h3>
-          <p>Adjacent tiles and repeat textures, including isometric sets. Proof covers repeat and adjacency, projection, pivots and the map.</p>
+    <button id="theme-toggle" class="icon" aria-label="Switch theme" title="Switch theme">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+        <path d="M12 3a9 9 0 1 0 0 18zM12 3a9 9 0 0 1 0 18"/>
+      </svg>
+    </button>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="say">
+        <h1>The model draws six frames. This finds the bad ones.</h1>
+        <div class="side">
+          <p>Six skills for your coding agent. They cut, line up, pack and check the 2D art your image model draws, and tell you which pieces to draw again.</p>
+          <button class="install-command">
+            <code>npx skills add gvastethecreator/spritesheet-expert-skill</code><b>Copy</b>
+          </button>
         </div>
       </div>
-    </div>
-  </section>
+      <div class="bench" id="examples">
+        <ol class="frames" aria-label="Punch frames">
+          <li style="--i: 0">
+            <div class="pic"></div>
+            <p><b>1</b><span>Good</span></p>
+          </li>
+          <li class="bad" style="--i: 1">
+            <div class="pic"></div>
+            <p><b>2</b><span>Missing</span></p>
+          </li>
+          <li class="bad" style="--i: 2">
+            <div class="pic"></div>
+            <p><b>3</b><span>Drawn 25% smaller</span></p>
+          </li>
+          <li class="bad" style="--i: 3">
+            <div class="pic"></div>
+            <p><b>4</b><span>Other color and light</span></p>
+          </li>
+          <li style="--i: 4">
+            <div class="pic"></div>
+            <p><b>5</b><span>Good</span></p>
+          </li>
+          <li class="bad" style="--i: 5">
+            <div class="pic"></div>
+            <p><b>6</b><span>Cut off by the edge</span></p>
+          </li>
+        </ol>
+        <div class="play">
+          <div class="pic" role="img" aria-label="Punch sequence"></div>
+          <p>Paused</p>
+        </div>
+      </div>
+      <div class="switches" role="group" aria-label="Punch row">
+        <button data-row="before" aria-pressed="true">As the model drew it</button>
+        <button data-row="after" aria-pressed="false">After drawing 4 again</button>
+        <button data-play>Play</button>
+        <small>Missing frames, size and edges are checked by script. Color is checked by eye. Row made with the first version.</small>
+      </div>
+    </section>
 
-  <section id="examples" aria-labelledby="examples-title">
-    <div class="wrap">
-      <div class="head">
-        <p class="eyebrow">Examples</p>
-        <h2 id="examples-title">What a built sheet looks like.</h2>
-        <p class="lede">Each demo pairs the sheet the image model drew with what the sprite lane built from it.</p>
-      </div>
-      <div class="card show" style="margin-bottom:18px">
-        <img src="assets/v2/matchup.webp" alt="Two soft 3D vinyl-toy fighters: the red one throws a jab, the blue one answers with an overhead hammer fist." loading="lazy">
-      </div>
-      <div class="grid2">
-        <div class="card tile">
-          <p class="label"><code>animation</code></p>
-          <h3>Animation rows</h3>
-          <div class="stage"><img src="assets/v2/anim-source.webp" alt="Generated sheet with an idle row of four frames and a punch row of six frames." loading="lazy"></div>
-          <div class="pair">
-            <figure><img src="assets/v2/anim-red-punch.webp" alt="Red fighter punch animation" loading="lazy"><figcaption>punch · 6 fr</figcaption></figure>
-            <figure><img src="assets/v2/anim-blue-smash.webp" alt="Blue fighter overhead smash animation" loading="lazy"><figcaption>smash · 6 fr</figcaption></figure>
+    <section id="make">
+      <h2 id="skills">What do you need?</h2>
+      <div class="jobs" id="lanes">
+        <div role="tablist" aria-labelledby="skills" aria-orientation="vertical">
+          <button role="tab" id="job-0" aria-controls="job-0-panel" aria-selected="true">Loose items on one sheet</button>
+          <button role="tab" id="job-1" aria-controls="job-1-panel" aria-selected="false" tabindex="-1">An animation</button>
+          <button role="tab" id="job-2" aria-controls="job-2-panel" aria-selected="false" tabindex="-1">Poses or variants in a grid</button>
+          <button role="tab" id="job-3" aria-controls="job-3-panel" aria-selected="false" tabindex="-1">Tiles and textures</button>
+          <button role="tab" id="job-4" aria-controls="job-4-panel" aria-selected="false" tabindex="-1">Props and item icons</button>
+          <button role="tab" id="job-5" aria-controls="job-5-panel" aria-selected="false" tabindex="-1">Backgrounds</button>
+          <button role="tab" id="job-6" aria-controls="job-6-panel" aria-selected="false" tabindex="-1">A UI kit</button>
+          <button role="tab" id="job-7" aria-controls="job-7-panel" aria-selected="false" tabindex="-1">Store art and mockups</button>
+          <button role="tab" id="job-8" aria-controls="job-8-panel" aria-selected="false" tabindex="-1">Several of these at once</button>
+        </div>
+        <div role="tabpanel" id="job-0-panel" aria-labelledby="job-0">
+          <p class="description">Each item is cut out and packed into an atlas. Nothing is rotated or scaled to fit.</p>
+          <div class="pictures">
+            <figure><img loading="lazy" src="assets/v2/atlas-source.webp" alt=""><figcaption>The drawing</figcaption></figure>
+            <figure><img loading="lazy" src="assets/v2/atlas-packed.png" alt=""><figcaption>The atlas</figcaption></figure>
           </div>
-        </div>
-        <div class="card tile">
-          <p class="label"><code>true-grid</code></p>
-          <h3>Named cells</h3>
-          <p>Poses, icons and UI states, each placed in its own cell.</p>
-          <div class="stage strip">
-            <img src="assets/v2/gesture-wave.webp" alt="Gesture: wave" loading="lazy">
-            <img src="assets/v2/gesture-point.webp" alt="Gesture: point" loading="lazy">
-            <img src="assets/v2/gesture-thumbs-up.webp" alt="Gesture: thumbs up" loading="lazy">
-            <img src="assets/v2/gesture-cheer.webp" alt="Gesture: cheer" loading="lazy">
-            <img src="assets/v2/ui-icons-heart.webp" alt="Heart icon" loading="lazy">
-            <img src="assets/v2/ui-icons-coin.webp" alt="Coin icon" loading="lazy">
-            <img src="assets/v2/ui-icons-gem.webp" alt="Gem icon" loading="lazy">
-            <img src="assets/v2/ui-button-normal.webp" alt="Button, normal state" loading="lazy">
-          </div>
-        </div>
-        <div class="card tile">
-          <p class="label"><code>static-items</code></p>
-          <h3>Loose items, packed</h3>
-          <div class="pair">
-            <figure><div class="stage"><img src="assets/v2/atlas-source.webp" alt="Ten loose gym props on one sheet." loading="lazy"></div><figcaption>generated</figcaption></figure>
-            <figure><div class="stage"><img src="assets/v2/atlas-packed.png" alt="The ten props packed tightly into one atlas." loading="lazy"></div><figcaption>packed atlas</figcaption></figure>
-          </div>
-        </div>
-        <div class="card tile">
-          <p class="label">checks</p>
-          <h3>Frames to redraw get named</h3>
-          <div class="pair">
-            <figure><div class="stage"><img src="assets/v2/healthy-before-strip.webp" alt="Punch row before repair: frame 2 missing, frame 3 too small, frame 4 darker, frame 6 cut off at the edge." loading="lazy"></div><figcaption>before · 1 fail, 4 warnings</figcaption></figure>
-            <figure><div class="stage"><img src="assets/v2/healthy-after-strip.webp" alt="Punch row after repair: six matching frames." loading="lazy"></div><figcaption>after · all checks pass</figcaption></figure>
-          </div>
-        </div>
-      </div>
-      <p class="note">These demos were built with the earlier <code>sprite.py</code> CLI, which is retired. They show the results each lane aims for; they are not output of the current scripts.</p>
-    </div>
-  </section>
+          <p class="skill">Skill: <code>spritesheet-expert</code></p>
+          <pre tabindex="0"><span class="c"># loose items -> separated items, packed atlas, review playground</span>
+python scripts/run_item_atlas_workflow.py items.png --output-dir runs/items --models none
 
-  <section id="rules" aria-labelledby="rules-title">
-    <div class="wrap">
-      <div class="head">
-        <p class="eyebrow">Rules</p>
-        <h2 id="rules-title">Models draw. Code checks.</h2>
-        <p class="lede">Every skill keeps the same production rules.</p>
-      </div>
-      <div class="flow">
-        <div><b>No replacement art</b>Scripts prepare, extract, register, cut out, compose, preview and validate. They never create replacement production art.</div>
-        <div><b>Native alpha first</b>Valid provider transparency is kept. A gray, black or white matte is the fallback; new sources never use chroma green, blue, cyan or magenta.</div>
-        <div><b>A record for every source</b>Each source declares its provider or import provenance, and its hash is pinned.</div>
-        <div><b>Fixtures are not art</b>A fixture can pass validation, but it never counts as representative production media.</div>
-        <div><b>Proof matches the asset</b>Playback and onion skin for animation, composite and scroll for backgrounds, state and stretch boards for UI.</div>
-        <div><b>Validated is not engine-tested</b>Check the real engine loader, texture limits, filtering and pivots before calling an asset engine-ready.</div>
-      </div>
-    </div>
-  </section>
+<span class="c"># resolved lane and final gate; drop --describe to run the gate</span>
+python scripts/check_workflow.py --run-dir runs/items --describe
 
-  <section id="install" aria-labelledby="install-title">
-    <div class="wrap install">
-      <div>
-        <p class="eyebrow">Install</p>
-        <h2 id="install-title">Copy a folder. Point your agent at it.</h2>
-        <ul class="reqs">
-          <li><b>Python 3.11+.</b> Each skill ships its own pinned requirements: Pillow and jsonschema, or jsonschema alone.</li>
-          <li><b>Your image tool.</b> Imagegen by default. Grok Imagine only when you select it, with a dry run before a paid run.</li>
-          <li><b>Optional:</b> video frame intake, rembg cutouts and a locked Lucida/BEN2 model runtime in <code>spritesheet-expert</code>.</li>
-          <li><b>Multi-family packs:</b> <code>produce-2d-assets</code> bundles all five family workflows.</li>
+writes: alpha/atlas.png, alpha/manifest.json, alpha/items/
+        qa/item-playground/index.html   <span class="c"># filter, approve, reject, export a review</span></pre>
+        </div>
+        <div role="tabpanel" id="job-1-panel" aria-labelledby="job-1" hidden>
+          <p class="description">Frames share one cell and one pivot. You check it by playing it. Video frames work too.</p>
+          <div class="punch" role="img" aria-label="Punch animation"></div>
+          <button data-play>Play</button>
+          <p class="skill">Skill: <code>spritesheet-expert</code></p>
+          <pre tabindex="0"><span class="c"># resolved lane and final gate</span>
+python scripts/check_workflow.py --run-dir &lt;run&gt; --describe
+
+final gate: validate_run.py</pre>
+        </div>
+        <div role="tabpanel" id="job-2-panel" aria-labelledby="job-2" hidden>
+          <p class="description">Every drawing goes in its own exact cell.</p>
+          <div class="pictures">
+            <figure><img loading="lazy" src="assets/v2/gesture-wave.webp" alt=""><figcaption>wave</figcaption></figure>
+            <figure><img loading="lazy" src="assets/v2/gesture-point.webp" alt=""><figcaption>point</figcaption></figure>
+            <figure><img loading="lazy" src="assets/v2/gesture-thumbs-up.webp" alt=""><figcaption>thumbs-up</figcaption></figure>
+            <figure><img loading="lazy" src="assets/v2/gesture-cheer.webp" alt=""><figcaption>cheer</figcaption></figure>
+          </div>
+          <p class="skill">Skill: <code>spritesheet-expert</code></p>
+          <pre tabindex="0"><span class="c"># resolved lane and final gate</span>
+python scripts/check_workflow.py --run-dir &lt;run&gt; --describe
+
+final gate: validate_run.py</pre>
+        </div>
+        <div role="tabpanel" id="job-3-panel" aria-labelledby="job-3" hidden>
+          <p class="description">Checked for repeat and for the tiles next to them, including isometric sets.</p>
+          <p class="skill">Skill: <code>spritesheet-expert</code></p>
+          <pre tabindex="0"><span class="c"># resolved lane and final gate</span>
+python scripts/check_workflow.py --run-dir &lt;run&gt; --describe
+
+final gate: validate_run.py</pre>
+        </div>
+        <div role="tabpanel" id="job-4-panel" aria-labelledby="job-4" hidden>
+          <p class="description">Props, pickups, decals and icons, reviewed on four backgrounds.</p>
+          <div class="pictures">
+            <figure><img loading="lazy" src="assets/v2/ui-icons-sword.webp" alt=""><figcaption>sword</figcaption></figure>
+            <figure><img loading="lazy" src="assets/v2/ui-icons-potion.webp" alt=""><figcaption>potion</figcaption></figure>
+            <figure><img loading="lazy" src="assets/v2/ui-icons-key.webp" alt=""><figcaption>key</figcaption></figure>
+            <figure><img loading="lazy" src="assets/v2/ui-icons-shield.webp" alt=""><figcaption>shield</figcaption></figure>
+          </div>
+          <p class="skill">Skill: <code>build-static-game-assets</code></p>
+          <pre tabindex="0">python scripts/validate_static_pack.py --pack &lt;root&gt;/static-pack.json --root &lt;root&gt;
+
+writes: qa/static-pack-report.json
+        qa/static-pack-contact.png      <span class="c"># on checker, black, gray and white</span></pre>
+        </div>
+        <div role="tabpanel" id="job-5-panel" aria-labelledby="job-5" hidden>
+          <p class="description">Layers that scroll, with a sample of the movement.</p>
+          <p class="skill">Skill: <code>build-game-backgrounds</code></p>
+          <pre tabindex="0">python scripts/validate_background_pack.py --pack &lt;root&gt;/background-pack.json --root &lt;root&gt;
+
+writes: qa/background-pack-report.json
+        qa/background-composite.png     <span class="c"># layer order and placement</span>
+        qa/background-scroll.gif        <span class="c"># horizontal scroll sample</span></pre>
+        </div>
+        <div role="tabpanel" id="job-6-panel" aria-labelledby="job-6" hidden>
+          <p class="description">Controls with every state, and panels that stretch without breaking.</p>
+          <div class="pictures">
+            <figure><img loading="lazy" src="assets/v2/ui-button-normal.webp" alt=""><figcaption>normal</figcaption></figure>
+            <figure><img loading="lazy" src="assets/v2/ui-button-hover.webp" alt=""><figcaption>hover</figcaption></figure>
+            <figure><img loading="lazy" src="assets/v2/ui-button-pressed.webp" alt=""><figcaption>pressed</figcaption></figure>
+            <figure><img loading="lazy" src="assets/v2/ui-button-disabled.webp" alt=""><figcaption>disabled</figcaption></figure>
+          </div>
+          <p class="skill">Skill: <code>build-game-ui-kits</code></p>
+          <pre tabindex="0">python scripts/validate_ui_kit.py --kit &lt;root&gt;/ui-kit.json --root &lt;root&gt;
+
+writes: qa/ui-kit-report.json
+        qa/ui-state-board.png           <span class="c"># states and densities side by side</span>
+        qa/ui-nine-slice.png            <span class="c"># stretch proof</span></pre>
+        </div>
+        <div role="tabpanel" id="job-7-panel" aria-labelledby="job-7" hidden>
+          <p class="description">Built only from assets that already passed.</p>
+          <div class="pictures">
+            <figure><img loading="lazy" src="assets/v2/matchup-still.webp" alt=""><figcaption>Two finished sheets in one scene</figcaption></figure>
+          </div>
+          <p class="skill">Skill: <code>compose-asset-mockups</code></p>
+          <pre tabindex="0">python scripts/prepare_presentation.py --presentation &lt;root&gt;/presentation.json --root &lt;root&gt;
+
+writes: presentation/prepared-presentation.json
+        presentation/resolved-presentation.json
+        presentation/content-addressed/ <span class="c"># hash-checked copies of pinned inputs</span>
+
+truth labels: concept, reconstructed, runtime-captured</pre>
+        </div>
+        <div role="tabpanel" id="job-8-panel" aria-labelledby="job-8" hidden>
+          <p class="description">One delivery for two or more kinds of asset.</p>
+          <p class="skill">Skill: <code>produce-2d-assets</code></p>
+          <pre tabindex="0">python scripts/validate_asset_pack.py --pack &lt;root&gt;/asset-pack.json --pack-root &lt;root&gt;
+
+writes: validation/asset-pack-validation-report.json
+exit:   0 pass, 1 contract failure, 2 blocked dependency, 3 operational failure</pre>
+        </div>
+      </div>
+    </section>
+
+    <section id="rules">
+      <h2>The model draws. The code only checks.</h2>
+      <ul>
+        <li><b>It never paints for the model.</b> Scripts cut, line up, pack, preview and validate. They do not make new art.</li>
+        <li><b>Transparency comes first.</b> If the image already has it, it is kept. If not, a gray, black or white background is used, never a chroma color.</li>
+        <li><b>Every source is on record.</b> Where it came from, and a hash that pins the file.</li>
+        <li><b>Test images are not art.</b> They can pass a check, but they never count as finished work.</li>
+        <li><b>Each kind of asset has its own proof.</b> Animations are played, backgrounds scroll, UI shows every state.</li>
+        <li><b>Checked here is not tested in your engine.</b> Try the loader, texture limits, filtering and pivots there.</li>
+      </ul>
+    </section>
+
+    <section id="install">
+      <h2>Install it</h2>
+      <div class="install">
+        <div>
+          <button class="install-command">
+            <code>npx skills add gvastethecreator/spritesheet-expert-skill</code><b>Copy</b>
+          </button>
+          <p>Or copy the folder yourself:</p>
+          <pre tabindex="0">git clone https://github.com/gvastethecreator/spritesheet-expert-skill
+cp -r spritesheet-expert-skill/SKILLS/spritesheet-expert &lt;your-agent-skills-folder&gt;/</pre>
+          <p>Then, inside <code>spritesheet-expert</code>:</p>
+          <pre tabindex="0">python -m pip install -r scripts/requirements-core.txt</pre>
+          <p>And inside each of the other five:</p>
+          <pre tabindex="0">python -m pip install -r requirements-runtime.txt</pre>
+        </div>
+        <ul>
+          <li><b>Python 3.11 or newer.</b> Each skill brings its own short list of packages.</li>
+          <li><b>Your image tool.</b> Imagegen by default. Grok Imagine only if you choose it, with a dry run before any paid run.</li>
+          <li><b>No provider keys.</b></li>
+          <li><b>Optional</b> Frames from video, rembg cutouts and a locked Lucida/BEN2 model.</li>
         </ul>
       </div>
-      <pre class="term"><span class="c"># get the skills</span>
-git clone https://github.com/gvastethecreator/spritesheet-expert-skill
-cp -r spritesheet-expert-skill/SKILLS/spritesheet-expert &lt;your-agent-skills-folder&gt;/
-
-<span class="c"># or with the skills.sh CLI</span>
-npx skills add gvastethecreator/spritesheet-expert-skill
-
-<span class="c"># runtime for spritesheet-expert, from its folder</span>
-<span class="k">python</span> -m pip install -r scripts/requirements-core.txt
-
-<span class="c"># runtime for the other five, from each folder</span>
-<span class="k">python</span> -m pip install -r requirements-runtime.txt</pre>
-    </div>
-  </section>
-</main>
-
-<footer>
-  <div class="wrap">
-    <span>Spritesheet Expert · MIT license</span>
-    <span>Skills live in <a href="https://github.com/gvastethecreator/spritesheet-expert-skill/tree/main/SKILLS"><code>SKILLS/</code></a>.</span>
-  </div>
-</footer>
-
-<script>
-(() => {
-  const $ = (id) => document.getElementById(id);
-  const el = (tag, props = {}, ...kids) => { const e = document.createElement(tag); Object.assign(e, props); e.append(...kids); return e; };
-
-  // theme
-  $('theme').addEventListener('click', () => {
-    const dark = (document.documentElement.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')) === 'dark';
-    document.documentElement.dataset.theme = dark ? 'light' : 'dark';
-  });
-
-  // skills
-  const SKILLS = [
-    ['spritesheet-expert', 'Item atlases, exact grids, animation rows, video frames, tilesets and textures.',
-      '<span class="c"># loose items -> separated items, packed atlas, review playground</span>\n<span class="k">python</span> scripts/run_item_atlas_workflow.py items.png --output-dir runs/items --models none\n\n<span class="c"># resolved lane and final gate; drop --describe to run the gate</span>\n<span class="k">python</span> scripts/check_workflow.py --run-dir runs/items --describe\n\nwrites: alpha/atlas.png, alpha/manifest.json, alpha/items/\n        qa/item-playground/index.html   <span class="c"># filter, approve, reject, export a review</span>'],
-    ['build-static-game-assets', 'Props, pickups, decals and item icons.',
-      '<span class="k">python</span> scripts/validate_static_pack.py --pack &lt;root&gt;/static-pack.json --root &lt;root&gt;\n\nwrites: qa/static-pack-report.json\n        qa/static-pack-contact.png      <span class="c"># on checker, black, gray and white</span>'],
-    ['build-game-backgrounds', 'Layered, scrolling and parallax backgrounds.',
-      '<span class="k">python</span> scripts/validate_background_pack.py --pack &lt;root&gt;/background-pack.json --root &lt;root&gt;\n\nwrites: qa/background-pack-report.json\n        qa/background-composite.png     <span class="c"># layer order and placement</span>\n        qa/background-scroll.gif        <span class="c"># horizontal scroll sample</span>'],
-    ['build-game-ui-kits', 'UI controls, states, densities and nine-slice assets.',
-      '<span class="k">python</span> scripts/validate_ui_kit.py --kit &lt;root&gt;/ui-kit.json --root &lt;root&gt;\n\nwrites: qa/ui-kit-report.json\n        qa/ui-state-board.png           <span class="c"># states and densities side by side</span>\n        qa/ui-nine-slice.png            <span class="c"># stretch proof</span>'],
-    ['compose-asset-mockups', 'Store art, review boards and gameplay mockups from validated assets.',
-      '<span class="k">python</span> scripts/prepare_presentation.py --presentation &lt;root&gt;/presentation.json --root &lt;root&gt;\n\nwrites: presentation/prepared-presentation.json\n        presentation/resolved-presentation.json\n        presentation/content-addressed/ <span class="c"># hash-checked copies of pinned inputs</span>\n\ntruth labels: concept, reconstructed, runtime-captured'],
-    ['produce-2d-assets', 'One delivery that spans two or more asset families.',
-      '<span class="k">python</span> scripts/validate_asset_pack.py --pack &lt;root&gt;/asset-pack.json --pack-root &lt;root&gt;\n\nwrites: validation/asset-pack-validation-report.json\nexit:   0 pass, 1 contract failure, 2 blocked dependency, 3 operational failure'],
-  ];
-  const show = (i) => {
-    document.querySelectorAll('.step').forEach((s, k) => { s.setAttribute('aria-selected', String(k === i)); s.tabIndex = k === i ? 0 : -1; });
-    $('term').innerHTML = SKILLS[i][2];
-  };
-  $('steps').append(...SKILLS.map(([name, text], i) => {
-    const b = el('button', { type: 'button', className: 'step', role: 'tab' }, el('b', {}, name), el('span', {}, text));
-    b.addEventListener('click', () => show(i));
-    b.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { const n = (i + (e.key === 'ArrowRight' ? 1 : -1) + SKILLS.length) % SKILLS.length; show(n); $('steps').children[n].focus(); } });
-    return b;
-  }));
-  show(0);
-})();
-</script>
+    </section>
+  </main>
+  <footer>
+    <span>Spritesheet Expert, MIT license</span>
+    <a href="https://github.com/gvastethecreator/spritesheet-expert-skill/tree/main/SKILLS">Browse the skills</a>
+  </footer>
+  <div class="sr" role="status"></div>
 </body>
 </html>

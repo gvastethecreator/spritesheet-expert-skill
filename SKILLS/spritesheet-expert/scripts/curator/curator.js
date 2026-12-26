@@ -598,7 +598,7 @@ async function boot() {
   const root = document.documentElement;
   const button = document.getElementById('theme-toggle');
   const key = 'sprite-tools-theme';
-  const effective = () => root.dataset.theme || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+  const effective = () => root.dataset.theme || 'dark';
   const label = () => { if (button) button.setAttribute('aria-label', `Switch to ${effective() === 'dark' ? 'light' : 'dark'} theme`); };
   try { const saved = localStorage.getItem(key); if (saved === 'light' || saved === 'dark') root.dataset.theme = saved; } catch (_error) {}
   label();

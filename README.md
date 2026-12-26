@@ -152,8 +152,21 @@ and export a review file for `apply_item_review.py`. Row, animation and tileset
 runs are prepared with `preset_to_request.py` and `prepare_sprite_run.py`. Each
 finished run also gets a review page at `qa/preview-workbench/index.html`.
 
-`scripts/serve_item_studio.py` opens Studio, a local browser workspace for item
-runs.
+### Inspect an item run
+
+Run `pnpm studio` from the repository root or `python scripts/serve_item_studio.py`
+from the skill folder. Open `/delivery-lab.html` at the address Studio prints.
+Choose or drop the complete run folder. [Delivery Lab](SKILLS/spritesheet-expert/studio/DELIVERY-LAB.md)
+checks the files locally before showing the sprites. Select one to see its
+source, atlas frame and pivot. Delivery shows the pixel check and the human
+reviews separately.
+
+<img src="assets/delivery-lab.webp" alt="Delivery Lab showing the packed atlas, the selected shoe and all ten items on the shelf" width="960" />
+
+The [project site](https://gvastethecreator.github.io/spritesheet-expert-skill/)
+lets you compare a broken punch row with the redrawn frames.
+
+<img src="assets/punch-row.webp" alt="Four of six frames marked for review, including a missing punch and a cropped glove" width="960" />
 
 ### Static assets, backgrounds and UI kits
 

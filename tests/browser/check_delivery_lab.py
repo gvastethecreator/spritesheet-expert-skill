@@ -107,7 +107,7 @@ def check_workspace(browser, temporary, source, screenshots):
     server = ThreadingHTTPServer(("127.0.0.1", 0), partial(Handler, studio=studio))
     thread = threading.Thread(target=server.serve_forever, daemon=True)
     thread.start()
-    page = browser.new_page(viewport={"width": 1440, "height": 1000})
+    page = browser.new_page(viewport={"width": 1650, "height": 1000})
     errors = []
     page.on("pageerror", lambda error: errors.append(str(error)))
     base = f"http://127.0.0.1:{server.server_port}"
@@ -229,6 +229,15 @@ def check_workspace(browser, temporary, source, screenshots):
 
 
 def main():
+    with sync_playwright() as p:
+        browser = p.chromium.launch(headless=True, executable_path=os.environ.get("CHROMIUM_EXECUTABLE") or shutil.which("chromium"))
+        try:
+            check_delivery_lab(browser)
+        finally:
+            browser.close()
+
+
+def check_delivery_lab(browser):
     with tempfile.TemporaryDirectory() as temporary:
         root, _ = module.bundle.__wrapped__(Path(temporary))
         report = module.validate_delivery(root / "manifest.json")
@@ -237,47 +246,50 @@ def main():
         thread = threading.Thread(target=server.serve_forever, daemon=True)
         thread.start()
         try:
-            with sync_playwright() as p:
-                browser = p.chromium.launch(headless=True, executable_path=os.environ.get("CHROMIUM_EXECUTABLE") or shutil.which("chromium"))
-                page = browser.new_page(viewport={"width": 1440, "height": 1000})
-                errors = []
-                page.on("pageerror", lambda error: errors.append(str(error)))
-                page.goto(f"http://127.0.0.1:{server.server_port}/delivery-lab.html")
-                page.locator("#folder").set_input_files(root)
-                page.wait_for_function("document.getElementById('status').textContent.includes('file references verified')")
-                assert page.locator("#items button").count() == 1
-                for view in ("source", "placement", "atlas"):
-                    page.locator(f'[data-view="{view}"]').click()
-                    assert page.locator("#canvas").is_visible()
-                page.locator("#zoom").select_option("4")
-                page.locator("#background").select_option("white")
-                page.locator('[data-view="delivery"]').click()
-                page.wait_for_function("document.getElementById('check-output').textContent.includes('manifestAndRecordedArtifactsMatch')")
-                assert '"engineSmokeTested": false' in page.locator("#check-output").inner_text()
-                page.locator('[data-view="placement"]').click()
-                page.locator("#zoom").select_option("1")
-                page.locator("#background").select_option("checker")
-                screenshots = ROOT / ".scratch/delivery-browser"
-                screenshots.mkdir(parents=True, exist_ok=True)
-                page.screenshot(path=str(screenshots / "placement.png"), full_page=True)
-                stale = dict(report, manifestSha256="0" * 64)
-                receipt = Path(temporary) / "stale.json"
-                receipt.write_text(json.dumps(stale), encoding="utf-8")
-                page.locator("#receipt").set_input_files(receipt)
-                page.wait_for_function("document.getElementById('check-output').textContent.includes('REJECTED')")
-                # Directory inputs require a directory, not the empty file-list API.
-                # Switch roots to exercise stale-view clearing as well as hash rejection.
-                corrupted = Path(temporary) / "corrupted"
-                shutil.copytree(root, corrupted)
-                (corrupted / "atlas.png").write_bytes(b"not the pinned atlas")
-                page.locator("#folder").set_input_files(corrupted)
-                page.wait_for_function("document.getElementById('status').textContent.includes('BLOCKED')")
-                assert not page.locator("#canvas").is_visible()
-                check_pages_and_review_identity(page, Path(temporary), f"http://127.0.0.1:{server.server_port}", screenshots)
-                assert not errors, errors
-                check_workspace(browser, Path(temporary), root / "source.png", screenshots)
-                browser.close()
-                print("PASS: exact file identities, four views, zoom/background, matching receipt, stale receipt, corrupted atlas; no browser errors")
+            page = browser.new_page(viewport={"width": 1650, "height": 1000})
+            errors = []
+            page.on("pageerror", lambda error: errors.append(str(error)))
+            page.goto(f"http://127.0.0.1:{server.server_port}/delivery-lab.html")
+            page.locator("#folder").set_input_files(root)
+            expect(page.locator("#status")).to_contain_text("file references verified")
+            assert page.locator("#items button").count() == 1
+            for view in ("source", "placement", "atlas"):
+                page.locator(f'[data-view="{view}"]').click()
+                assert page.locator("#canvas").is_visible()
+            page.locator('#zoom button[value="4"]').click()
+            page.locator('#background button[value="white"]').click()
+            page.locator('[data-view="delivery"]').click()
+            expect(page.locator("#check-output")).to_contain_text("manifestAndRecordedArtifactsMatch")
+            page.locator("summary").click()
+            assert '"engineSmokeTested": false' in page.locator("#check-output").inner_text()
+            page.locator('[data-view="placement"]').click()
+            page.locator('#zoom button[value="1"]').click()
+            page.locator('#background button[value="checker"]').click()
+            screenshots = ROOT / ".scratch/delivery-browser"
+            screenshots.mkdir(parents=True, exist_ok=True)
+            page.screenshot(path=str(screenshots / "placement.png"), full_page=True)
+            draft = Path(temporary) / "draft.json"
+            draft.write_text(json.dumps(dict(report, draft=True)), encoding="utf-8")
+            page.locator("#receipt").set_input_files(draft)
+            expect(page.locator("#pixels h3")).to_have_text("The pixels were checked and wait for review")
+            expect(page.locator("#pixels p")).to_contain_text("A draft never approves a delivery")
+            stale = dict(report, manifestSha256="0" * 64)
+            receipt = Path(temporary) / "stale.json"
+            receipt.write_text(json.dumps(stale), encoding="utf-8")
+            page.locator("#receipt").set_input_files(receipt)
+            expect(page.locator("#check-output")).to_contain_text("REJECTED")
+            # Directory inputs require a directory, not the empty file-list API.
+            # Switch roots to exercise stale-view clearing as well as hash rejection.
+            corrupted = Path(temporary) / "corrupted"
+            shutil.copytree(root, corrupted)
+            (corrupted / "atlas.png").write_bytes(b"not the pinned atlas")
+            page.locator("#folder").set_input_files(corrupted)
+            expect(page.locator("#status")).to_contain_text("BLOCKED")
+            assert not page.locator("#canvas").is_visible()
+            check_pages_and_review_identity(page, Path(temporary), f"http://127.0.0.1:{server.server_port}", screenshots)
+            assert not errors, errors
+            check_workspace(browser, Path(temporary), root / "source.png", screenshots)
+            print("PASS: exact file identities, four views, zoom/background, matching receipt, stale receipt, corrupted atlas; no browser errors")
         finally:
             server.shutdown()
             server.server_close()
@@ -297,17 +309,23 @@ def check_pages_and_review_identity(page, temporary, base, screenshots):
     page.locator('#folder').set_input_files(root)
     expect(page.locator('#items button')).to_have_count(3)
     page.locator('[data-view="atlas"]').click()
-    page.locator('#overlay').select_option('off')
+    page.locator('#overlay').click()
     for index, item in enumerate(manifest['items']):
         page.locator('#items button').nth(index).click()
         expect(page.locator('#item-info')).to_contain_text(item['geometry']['pageId'])
         x, y, _, _ = item['geometry']['frame']
-        actual = page.locator('#canvas').evaluate('(canvas, point) => [...canvas.getContext("2d").getImageData(...point, 1, 1).data]', [x+1, y+1])
+        # The viewport centers the atlas at native zoom.
+        page_info = manifest['pages'][index]
+        actual = page.locator('#canvas').evaluate('''(canvas, [x, y, w, h]) => {
+            const left = Math.round((canvas.width - w) / 2), top = Math.round((canvas.height - h) / 2);
+            return [...canvas.getContext("2d").getImageData(left + x, top + y, 1, 1).data];
+        }''', [x+1, y+1, page_info['width'], page_info['height']])
         with Image.open(root / item['artifacts']['rgba']) as crop:
             assert actual == list(crop.getpixel((1, 1)))
     page.screenshot(path=str(screenshots / 'multi-page.png'), full_page=True)
     page.goto(base + '/#atlas')
     page.locator('#manifest-input').set_input_files(root / 'manifest.json')
+    expect(page.locator('#manifest-file-name')).to_contain_text('3 items')
     page.locator('#run-folder-input').set_input_files(root)
     expect(page.locator('#export-review')).to_be_enabled()
     cards = page.locator('#item-grid .item-card')
@@ -338,6 +356,8 @@ def check_pages_and_review_identity(page, temporary, base, screenshots):
     manifest['items'][0]['artifacts']['rgba'] = 'missing/' + Path(manifest['items'][0]['artifacts']['rgba']).name
     (wrong / 'manifest.json').write_text(json.dumps(manifest))
     page.locator('#manifest-input').set_input_files(wrong / 'manifest.json')
+    # Wait for Studio to read the new manifest against the previous folder.
+    expect(page.locator('#review-feedback')).to_contain_text('Select one run folder containing the exact manifest')
     page.locator('#run-folder-input').set_input_files(wrong)
     expect(page.locator('#review-feedback')).to_contain_text('Missing exact artifact')
     expect(page.locator('#export-review')).to_be_disabled()
