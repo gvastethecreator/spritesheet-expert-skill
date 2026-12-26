@@ -1,1 +1,1 @@
-rembg[cpu]==2.0.78
+rembg[cpu]==2.0.86

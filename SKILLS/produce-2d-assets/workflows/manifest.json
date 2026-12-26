@@ -26,7 +26,7 @@
     {
       "source": "SKILLS/build-game-backgrounds/requirements-runtime.txt",
       "path": "build-game-backgrounds/requirements-runtime.txt",
-      "sha256": "80cd8daa4cb2ead1403f12d7f9beff72046e3d404b50c35df4c03027ab16eaa1"
+      "sha256": "b5a45e925102b9eebe41ec47ba0044950308f161425b138ec05f630df6371fa7"
     },
     {
       "source": "SKILLS/build-game-backgrounds/scripts/background_pack/__init__.py",
@@ -61,7 +61,7 @@
     {
       "source": "SKILLS/build-game-ui-kits/requirements-runtime.txt",
       "path": "build-game-ui-kits/requirements-runtime.txt",
-      "sha256": "80cd8daa4cb2ead1403f12d7f9beff72046e3d404b50c35df4c03027ab16eaa1"
+      "sha256": "b5a45e925102b9eebe41ec47ba0044950308f161425b138ec05f630df6371fa7"
     },
     {
       "source": "SKILLS/build-game-ui-kits/scripts/ui_kit/__init__.py",
@@ -96,7 +96,7 @@
     {
       "source": "SKILLS/build-static-game-assets/requirements-runtime.txt",
       "path": "build-static-game-assets/requirements-runtime.txt",
-      "sha256": "80cd8daa4cb2ead1403f12d7f9beff72046e3d404b50c35df4c03027ab16eaa1"
+      "sha256": "b5a45e925102b9eebe41ec47ba0044950308f161425b138ec05f630df6371fa7"
     },
     {
       "source": "SKILLS/build-static-game-assets/scripts/static_assets/__init__.py",
@@ -326,12 +326,12 @@
     {
       "source": "SKILLS/spritesheet-expert/model-runtime/pyproject.toml",
       "path": "spritesheet-expert/model-runtime/pyproject.toml",
-      "sha256": "f9a2de125b058b562ce3894ad01b5182529a7adf5ee0b6a53f1b7fc0f9837f53"
+      "sha256": "b034446361ecabcaa497b29c15db506188b1b95a664b571b2f67423603f4560b"
     },
     {
       "source": "SKILLS/spritesheet-expert/model-runtime/uv.lock",
       "path": "spritesheet-expert/model-runtime/uv.lock",
-      "sha256": "0a7bb2783548976a5b2b79df31a9ef62904bce58ec55ae466feb7aa4e674e04d"
+      "sha256": "8b31ce4e36139dc09938708386d3a673f8ab918c4f434ef61c56bc036e672686"
     },
     {
       "source": "SKILLS/spritesheet-expert/references/agent-first-studio.md",
@@ -621,7 +621,7 @@
     {
       "source": "SKILLS/spritesheet-expert/scripts/check_python_env.py",
       "path": "spritesheet-expert/scripts/check_python_env.py",
-      "sha256": "d3fb6b67595491e445e44ad59ef769406e232d7703b74b9985468a085f1f3340"
+      "sha256": "04f439536e7189fabf20879537fecf45e899f9411265283c92ef1d0a8f2dc3c5"
     },
     {
       "source": "SKILLS/spritesheet-expert/scripts/check_visible_magenta.py",
@@ -811,12 +811,12 @@
     {
       "source": "SKILLS/spritesheet-expert/scripts/requirements-background.txt",
       "path": "spritesheet-expert/scripts/requirements-background.txt",
-      "sha256": "d9df8debe052318fda0958f062678d19e8e955c650c10d125c1a4557e5e5aba4"
+      "sha256": "275d883943b04e049f158d5f72302fe5dd2a5ca26e0a8ea3f19e2ed740b79e2b"
     },
     {
       "source": "SKILLS/spritesheet-expert/scripts/requirements-core.txt",
       "path": "spritesheet-expert/scripts/requirements-core.txt",
-      "sha256": "80cd8daa4cb2ead1403f12d7f9beff72046e3d404b50c35df4c03027ab16eaa1"
+      "sha256": "b5a45e925102b9eebe41ec47ba0044950308f161425b138ec05f630df6371fa7"
     },
     {
       "source": "SKILLS/spritesheet-expert/scripts/requirements-video.txt",

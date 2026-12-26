@@ -10,7 +10,7 @@ from pathlib import Path
 
 REQUIREMENTS = Path(__file__).resolve().with_name("requirements-core.txt")
 CORE = {
-    "Pillow": ("PIL", "12.3.0"),
+    "Pillow": ("PIL", "13.0.0"),
     "jsonschema": ("jsonschema", "4.26.0"),
 }
 

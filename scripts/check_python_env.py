@@ -9,7 +9,7 @@ import json
 
 
 CORE = {
-    "Pillow": ("PIL", "12.3.0"),
+    "Pillow": ("PIL", "13.0.0"),
     "jsonschema": ("jsonschema", "4.26.0"),
 }
 TEST = {

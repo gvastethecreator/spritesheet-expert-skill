@@ -7,8 +7,8 @@ dependencies = [
   "accelerate==1.14.0",
   "jsonschema==4.26.0",
   "lm-format-enforcer==0.11.3",
-  "Pillow==12.3.0",
-  "transformers==4.57.6",
+  "Pillow==13.0.0",
+  "transformers==5.25.0",
 ]
 
 [project.optional-dependencies]
@@ -22,6 +22,8 @@ package = false
 conflicts = [[{extra = "cpu"}, {extra = "nvidia"}]]
 
 [tool.uv.sources]
+# The 0.11.3 wheel imports PreTrainedTokenizerBase from a module removed in Transformers 5.
+lm-format-enforcer = {git = "https://github.com/noamgat/lm-format-enforcer.git", rev = "2597936f55da0e3cab8a6047eba91b2ecdfe888a"}
 torch = [{index = "pytorch-cpu", extra = "cpu"}, {index = "pytorch-cuda", extra = "nvidia"}]
 torchvision = [{index = "pytorch-cpu", extra = "cpu"}, {index = "pytorch-cuda", extra = "nvidia"}]
 ben2 = {git = "https://github.com/PramaLLC/BEN2.git", rev = "2c99a5da477b5523585bfa5c893888a6e818a8f6"}
