@@ -196,46 +196,6 @@ workspace/
 └── exports/
 ```
 
-## Staged roadmap
-
-### Stage 1 — portable vertical slice
-
-- static Studio bundle;
-- workflow registry and prompt composer;
-- deterministic alpha item segmentation;
-- rectangular multi-size packing;
-- item review export;
-- immutable replacement application;
-- schemas and golden fixtures.
-
-### Stage 2 — editing and local workers
-
-- mask brush, lasso, merge, and split;
-- classification worker registry;
-- Qwen/embedding local worker;
-- SAM-compatible fallback worker;
-- duplicate detection;
-- batch review shortcuts;
-- resumable job queue.
-
-### Stage 3 — production shell
-
-- Tauri packaging;
-- filesystem permissions and workspace migration;
-- provider adapters with dry-run and spend confirmation;
-- GPU/model diagnostics;
-- crash recovery and structured logs;
-- Phaser, Godot, Unity, and generic atlas exporters.
-
-### Stage 4 — collaborative production
-
-- review receipts and signatures;
-- remote artifact stores;
-- shared taxonomy packages;
-- role-based approval;
-- evaluation datasets built from accepted corrections;
-- reproducible release receipts.
-
 ## Acceptance criteria
 
 The architecture is working when:
