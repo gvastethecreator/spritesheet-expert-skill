@@ -1,3 +1,4 @@
+const local = (en, es) => document.documentElement.lang === "es" ? es : en;
 const $ = selector => document.querySelector(selector);
 const all = selector => [...document.querySelectorAll(selector)];
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -18,8 +19,8 @@ function showFrame() {
 
 function syncPlayback() {
   clearInterval(timer);
-  for (const button of playback) button.textContent = playing ? 'Pause' : 'Play';
-  $('.play p').textContent = playing ? 'Playing' : 'Paused';
+  for (const button of playback) button.textContent = playing ? local("Pause", "Pausar") : local("Play", "Reproducir");
+  $('.play p').textContent = playing ? local("Playing", "En marcha") : local("Paused", "En pausa");
   if (playing && !document.hidden) {
     timer = setInterval(() => {
       frameIndex = (frameIndex + 1) % frames.length;
@@ -33,9 +34,9 @@ for (const button of rowButtons) {
     const fixed = button.dataset.row === 'after';
     $('.bench').classList.toggle('fixed', fixed);
     for (const [i, frame] of frames.entries()) {
-      const redrawn = labels[i] !== 'Good';
+      const redrawn = labels[i] !== local("Good", "Bien");
       frame.classList.toggle('bad', redrawn && !fixed);
-      frame.querySelector('span').textContent = fixed && redrawn ? 'Drawn again' : labels[i];
+      frame.querySelector('span').textContent = fixed && redrawn ? local("Drawn again", "Redibujado") : labels[i];
     }
     for (const other of rowButtons) other.setAttribute('aria-pressed', other === button);
   };
@@ -89,13 +90,13 @@ for (const button of all('.install-command')) {
     const code = button.querySelector('code');
     try {
       await navigator.clipboard.writeText(code.textContent);
-      label.textContent = 'Copied';
-      $('.sr').textContent = 'Command copied';
+      label.textContent = local("Copied", "Copiado");
+      $('.sr').textContent = local("Command copied", "Comando copiado");
     } catch {
       window.getSelection().selectAllChildren(code);
-      label.textContent = 'Copy manually';
-      $('.sr').textContent = 'Select and copy the command manually.';
+      label.textContent = local("Copy manually", "Copiar a mano");
+      $('.sr').textContent = local("Select and copy the command manually.", "Seleccioná y copiá el comando a mano.");
     }
-    setTimeout(() => { label.textContent = 'Copy'; }, 1800);
+    setTimeout(() => { label.textContent = local("Copy", "Copiar"); }, 1800);
   };
 }
