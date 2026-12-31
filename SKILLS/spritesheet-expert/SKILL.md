@@ -5,6 +5,20 @@ description: "Build and review spritesheets: irregular item segmentation, rectan
 
 # Spritesheet Expert
 
+## Split a known grid
+
+For supplied icons in equal cells, use only this file. From the skill directory, replace `2x2` with columns x rows. Use a fresh output directory.
+
+```sh
+python scripts/unpack_atlas_run.py --atlas loot.png --grid 2x2 --split-only --out-dir split
+```
+
+Deliver the frame PNGs and `map.json`. Rectangles are [x, y, width, height] in row order. Reassemble by pasting at x,y without an alpha mask. The command verifies every saved RGBA cell including transparent padding and empty slots. Stop here for extraction alone.
+
+## Production or review
+
+For a release request, open the source and segmentation overlay alongside `qa/run-validation-report.json`. Compare the cells with the requested inventory. Report every `blockers` entry, operational errors and any missing `qa/preview-workbench/index.html`. A successful split grants no production approval.
+
 ## Choose One Workflow
 
 Use the source and requested result to choose a lane, not the file extension.
@@ -22,70 +36,29 @@ lane and exact final command. Without `--describe`, it executes that command.
 Declare `frame_semantics` in the request; `--lane` checks that selection, never overrides it. Do not create a
 `sprite-request.json` merely to satisfy the wrong validator for an item atlas.
 
-Before an end-to-end batch, read [production-workflow.md](references/production-workflow.md).
+Only for an end-to-end production batch, read [production-workflow.md](references/production-workflow.md).
 Freeze accepted source hashes, style, camera, apparent scale and output contract.
 Project quotas belong to the accepted project profile, never to every workflow.
 
 ## Optional Explicit Pixel-Art Conversion
 
-When the user specifically asks to convert existing imagery to pixel art, use or suggest the project-owned [pixel-art conversion route](references/pixel-art-conversion.md). Run `scripts/convert_pixel_art.py` with an explicit request. It preserves common frame placement and sampled partial alpha, and reduces RGB with one shared palette. It creates a new imported source revision for the existing lane.
-
-Retro styling, extraction, packing or animation requests alone do not activate conversion. Keep those workflows unchanged. This optional import transform is not procedural generation or a local production-art patch. Review the converted source before reusing it; previous source approval does not transfer.
+Only for explicit [pixel conversion](references/pixel-art-conversion.md), run `scripts/convert_pixel_art.py`. Keep layout, partial alpha and a shared palette. Review the new imported revision independently.
 
 ## Static Items And Portable Workspaces
 
-Use `scripts/serve_item_studio.py` or the same
-`scripts/run_item_atlas_workflow.py` runner from CLI.
-Keep each visual group together; models may propose joins, splits and labels.
-Deterministic code owns every visible pixel: assigned once, pending, or explicitly
-discarded. Preserve original RGBA, scale and orientation. Never silently delete
-small fragments or trust a model's confidence as proof.
+For irregular groups, use [deterministic segmentation](references/deterministic-item-atlas.md). Preserve each pixel exactly once or record its explicit rejection. Inspect fragments, halos, grouping and placement. Keep original RGBA, orientation and scale.
 
-[deterministic-item-atlas.md](references/deterministic-item-atlas.md) holds the
-segmentation defaults (`alpha_high 64`, `alpha_low 2`, `halo_radius 6`, 8-connectivity),
-cell and packing rules, classification and review CLIs, and QA flags. When a Studio,
-another agent or an external runner drives the skill, read
-[agent-first-studio.md](references/agent-first-studio.md).
-
-Packing uses consecutive, largest-first rectangular shelves, configurable padding,
-and bounded pages. It never rotates or scales sprites to fit. Tags belong to stable
-IDs, outside PNG pixels. Review pixels, semantics and placement separately; changed
-inputs invalidate the affected approval. Inspect light and dark crops before approval.
-
-Every finished item run also writes a self-contained curation playground to
-`qa/item-playground/index.html`; rebuild it with `scripts/build_item_playground.py`.
-Filter items by QA flag and decision, inspect crops on neutral backgrounds, export the
-`item-review-v1` JSON, and apply it with `apply_item_review.py`. The playground never
-mutates the run.
-
-Use `manage_studio_workspace.py` to import, adopt, group, archive and export runs.
-Workspaces store data with relative paths; runtime environments and weights stay
-outside them. Row/grid/animation/tileset snapshots retain their own validators.
-A saved snapshot is not a validated engine delivery.
-
-Read [model-runtime/README.md](model-runtime/README.md) before model setup.
-Install locked dependencies separately from checkpoints. Use offline inference
-after preparation; rebuild the environment after moving the skill and reuse weights.
+Use `scripts/run_item_atlas_workflow.py` or `scripts/serve_item_studio.py`. For Studio automation, read [the operator guide](references/agent-first-studio.md). Deliver `qa/item-playground/index.html`. Apply exported decisions through `apply_item_review.py`. Preserve relative paths when moving workspaces with `manage_studio_workspace.py`. Load [runtime setup](model-runtime/README.md) only for model installation.
 
 ## Mandatory Imagegen Rule And Grok Exception
 
-- Use the available Imagegen image tool for new still artwork unless the user selects another supported provider. `$imagegen` is an optional client adapter, not an installation requirement. Keep the exact request and returned media, then follow the bundled source-intake contract. Without generation access, use approved imports or report the missing tool. Imported sources keep imported provenance; local analysis does not make them provider-generated.
-- Request native transparency for isolated stills. Keep valid provider alpha after checking exterior, semitransparent edges, halos and cross-slot bleed.
-- If alpha is absent or fails review, use flat gray, black, or white and reviewed model-backed removal. New production sources must not use chroma colors; green, blue, cyan, or magenta are legacy-import chroma only. Full-bleed textures follow their repeat contract.
-- Local procedural/PIL/SVG drawings are fixtures or geometry diagnostics, never representative production art.
-- Copy selected media into the run and record exact provenance before extraction. Component-row runs use `scripts/check_generation_provenance.py`; `--allow-imported-source` is only for known imports and `--allow-fixture` only for tests. Item delivery checks its source provenance directly.
+Use Imagegen for new stills unless another supported provider is explicitly selected. Preserve prompts, provider output and selected bytes. Local drawings are diagnostics, never representative production art. For existing assets preserve imported provenance. Use `scripts/check_generation_provenance.py` on component rows. Reserve `--allow-imported-source` for known imports and `--allow-fixture` for tests.
+
+Keep valid native alpha. For isolation failures use gray, black, or white and reviewed model-backed removal. Use green, blue, cyan, or magenta chroma only for legacy imports. Regenerate failed art with authorization. Preserve full-bleed textures.
 
 ## Optional Grok Imagine Provider
 
-When the user selects Grok, read
-[references/grok-video-animation.md](references/grok-video-animation.md).
-Use the client's Grok Imagine tool or CLI. The verified-invocation route needs a
-runner that writes the `invocation.json` the prepared job names; without one, the
-bundled existing-video intake works and keeps imported provenance.
-Dry-run or preview the exact call first; a paid run needs current-task consent.
-Never call paid inference from tests or hide it in skill scripts.
-One successful media call completes that approved job; inspect it before requesting
-another. Provider errors and missing returned media remain blocked, not placeholders.
+Only for an explicit selection, consult [provider intake](references/grok-video-animation.md). Verified calls require the prepared invocation record. Paid calls require a preview and current-task consent. Never invoke paid inference from tests. Imported video keeps its provenance.
 
 ## Row, Animation And Tile Work
 
@@ -112,24 +85,4 @@ For neutral matte removal, read [lucida-adaptive-workflow.md](references/lucida-
 
 ## Failure Prevention Contract
 
-Keep original inputs, immutable successors and current evidence hashes. Rebuild
-affected proof after source, request, selection, mask, label, pivot or layout changes.
-Never infer approval from a model result, old evidence, cached completion flag or
-successful ZIP export.
-
-Reject source clipping, foreign pixels, duplicate ownership and lost silhouette
-details. Return semantic/art failures to the approved provider; do not draw a local
-production patch. Review the cohort at native size against the accepted style lock.
-
-Distinguish processing complete, visually reviewed, technically verified and
-engine-tested. Draft export relaxes review only, never integrity. Run the selected
-final gate against disk artifacts. Check the actual engine loader, texture limits,
-filtering and pivots before claiming engine readiness.
-
-Studio's Delivery Lab is a hash-verified, read-only inspection surface, not an engine
-test. Editable review verifies exact folder-relative artifact paths and hashes before
-enabling decisions. Replacements start a new review and preserve their own source.
-
-Shared handoffs remain agent- and model-agnostic. Carry exact input hashes, request,
-references, expected outputs, statuses and blockers. Inherit the active client's
-tools and permissions; provider settings belong only in adapters.
+Preserve originals. Rebuild evidence after any changed input or choice. Check ownership, clipping and stray pixels. Run the selected gate on disk. Distinguish completed extraction, reviewed art and actual engine loading. A draft relaxes review only.

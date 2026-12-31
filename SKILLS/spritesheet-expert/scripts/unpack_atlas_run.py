@@ -784,6 +784,32 @@ def load_asset_catalog(path: Path | None) -> dict[str, Any] | None:
     return data
 
 
+def split_only(source: Path, grid: tuple[int, int], out: Path) -> None:
+    """Preserve every RGBA cell, including empty slots, without a production run."""
+    cols, rows = grid
+    with Image.open(source) as image:
+        if image.format != "PNG" or image.n_frames != 1:
+            raise SystemExit("--split-only needs one static PNG")
+        if image.width % cols or image.height % rows:
+            raise SystemExit("grid must divide the source exactly")
+        sheet = image.convert("RGBA")
+    layout, cell = grid_layout(sheet, cols, rows)
+    out.mkdir(parents=True, exist_ok=False)
+    frames = []
+    for row in layout:
+        for x, y, width, height in row["rects"]:
+            name = f"frame-{len(frames):04d}.png"
+            crop = sheet.crop((x, y, x + width, y + height))
+            atomic_save_image(crop, out / name)
+            with Image.open(out / name) as saved:
+                if saved.size != crop.size or saved.convert("RGBA").tobytes() != crop.tobytes():
+                    raise SystemExit(f"changed pixels in {name}")
+            frames.append({"file": name, "rect": [x, y, width, height]})
+    mapping = {"size": sheet.size, "cell": cell, "frames": frames}
+    atomic_write_text(out / "map.json", json.dumps(mapping, indent=2) + "\n")
+    print(f"{len(frames)} RGBA cells verified. Map: {out / 'map.json'}")
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--atlas", type=Path, help="sprite sheet PNG (or use --manifest)")
@@ -845,7 +871,20 @@ def main() -> int:
     parser.add_argument("--edge-refine-feather", type=float, default=36.0)
     parser.add_argument("--edge-refine-passes", type=int, default=1)
     parser.add_argument("--force", action="store_true", help="overwrite an existing out-dir")
+    parser.add_argument("--split-only", action="store_true", help="exact PNG grid and map only, no production workflow")
     args = parser.parse_args()
+    if args.split_only:
+        defaults = vars(parser.parse_args([]))
+        if not (args.grid and args.atlas and args.out_dir) or any(
+            value != defaults[key] for key, value in vars(args).items()
+            if key not in {"atlas", "grid", "out_dir", "split_only"}
+        ):
+            parser.error("--split-only takes only --atlas, --grid and a new --out-dir")
+        try:
+            split_only(args.atlas.expanduser(), args.grid, args.out_dir.expanduser())
+        except OSError as exc:
+            parser.error(str(exc))
+        return 0
     if args.fringe_key_threshold < args.key_threshold:
         raise SystemExit("--fringe-key-threshold must be greater than or equal to --key-threshold")
 

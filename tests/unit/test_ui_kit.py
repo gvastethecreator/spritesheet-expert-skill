@@ -96,7 +96,11 @@ def test_ui_kit_validates_state_density_parity_and_renders_proof_boards(tmp_path
     assert report["checked_components"] == ["status-panel"]
     assert report["contrast_ratio"] >= 4.5
     assert (tmp_path / "qa" / "ui-state-board.png").is_file()
-    assert (tmp_path / "qa" / "ui-nine-slice.png").is_file()
+    proof = tmp_path / "qa" / "ui-nine-slice.png"
+    assert report["stretch_board"]["path"] == "qa/ui-nine-slice.png"
+    assert report["stretch_board"]["sha256"] == sha256(proof.read_bytes()).hexdigest()
+    with Image.open(proof) as image:
+        assert image.size == (64, 52)
 
 
 def test_ui_kit_rejects_missing_state_or_density_variant(tmp_path: Path) -> None:

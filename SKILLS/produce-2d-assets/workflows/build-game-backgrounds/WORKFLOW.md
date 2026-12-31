@@ -11,8 +11,8 @@ Create a portable layered pack whose sources, declared camera contract and proof
 ## Workflow
 
 1. Define the requested scene before generating art. Record canvas/aspect, horizon, focal safe zone, layer order/depth, parallax, repeat behavior and style fingerprint. Keep the pack's supported schema roles rather than inventing aliases. Done when the requested view and layer responsibilities are explicit.
-2. Import approved art or generate it through an available image tool. Use Imagegen by default for new bitmap art; Grok stills require explicit provider selection. Keep the exact request, provider result and selected bytes, then fill the bundled schema's provenance fields. No separate skill is required. `$imagegen` and the Grok Imagine CLI are optional client tools; a paid Grok run requires a reviewed dry run and current-task consent. Missing generation tools block new art, not approved-source import. Deterministic code may assemble, measure seams and render proof. It must not paint replacement production scenery. Done when source paths, hashes and provenance for every layer are recorded below one pack root.
-3. Preserve full-bleed authored pixels and valid alpha. For an isolated overlay, prefer native transparency. If a matte is necessary, use neutral gray/black/white and a reviewed cutout when subject colors are at risk; do not request new green, blue, cyan, or magenta chroma. A composition or semantic failure needs the affected provider layer regenerated. Narrow repeat-edge harmonization must preserve the original source/hash and identify the derivative. Done when required media is actual approved/provider/imported art, with fixtures explicitly separated.
+2. For supplied background layers, preserve original files, hashes and provenance for every layer. Full-bleed scene layers retain their authored pixels. Check subjects at the left edge, midpoint and right edge of a complete wrap. Flag split landmarks even when the seam metric passes.
+3. Only for new art, keep the exact request and provider result. `$imagegen` is optional. Grok Imagine requires explicit selection. Paid calls require a reviewed dry run and current consent. Never use paid calls in tests. Code must not paint replacement production scenery. Keep valid alpha. If necessary use flat gray, black, or white and a reviewed cutout. Use BiRefNet/BEN2 only within scope. Avoid new green, blue, cyan, or magenta chroma.
 4. Write `background-pack.json` against [the schema](references/schemas/background-pack-v1.schema.json). Validate through this skill's CLI from any working directory, resolving the installed skill root:
 
    ```powershell
@@ -35,16 +35,10 @@ Plan the art against these before generating; the validator rejects each one.
 - `camera.focal_safe_zone` is a normalized rect that must fit inside 0–1; `horizon_y` is 0–1.
 - The scroll GIF moves each layer `8 × parallax_x` pixels per frame at 160 ms. It never shows `parallax_y`.
 
-## Validator and proof scope
+## Handoff
 
-The CLI writes `qa/background-pack-report.json`, `qa/background-composite.png` and `qa/background-scroll.gif`. Replacement is atomic per file, not a transaction across the set. Output-path preflight errors print JSON to stdout without writing a report. Other contract failures can write a failure report while preserving existing proof images; old images alone are not a current successful result. An I/O failure can leave a mixed generation, so check final report/proof hashes before accepting it.
+Open `qa/background-composite.png` and play `qa/background-scroll.gif` from `qa/background-pack-report.json`. The composite proves layer order for one view. Inspect a complete wrap in the target camera before claiming seamless motion. Report untested camera ranges.
 
-Schema, path, ordering, dimension, source-hash and declared-provenance checks do not establish artistic quality or authenticity. The repeat-edge metric is a technical gate, not proof of seamless scrolling at every view. Keep the gate; resolve a real contract problem rather than repainting approved art to make a metric pass.
-
-`representative` means the supplied provenance is not marked fixture. It does not independently verify authorship, licenses or resemblance to the requested art. Fixture reports can exercise technical behavior but cannot close production-art delivery.
-
-## Completion
-
-Require a successful current report, matching source/proof hashes, portable paths, valid provenance and all requested visual proof. Keep both composite and scroll sample inspection; neither substitutes for the other. State any runtime/camera coverage still missing. Preserve useful failed or prior evidence and follow project authority for cleanup.
+Require a passing current report. Verify source and proof hashes, rights and provenance. Files update individually. A failed run can leave older previews behind or emit only stdout. The `representative` flag reflects declared inputs. Fixtures never establish production readiness. Report missing evidence and untested runtime behavior.
 
 [validation module](scripts/background_pack/validation.py) owns validation and proof rendering. The bundled MIT [LICENSE](LICENSE) covers this skill's code; source-art rights and provider records remain a separate responsibility.

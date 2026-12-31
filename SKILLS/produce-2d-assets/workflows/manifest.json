@@ -16,7 +16,7 @@
     {
       "source": "SKILLS/build-game-backgrounds/SKILL.md",
       "path": "build-game-backgrounds/WORKFLOW.md",
-      "sha256": "1d88c45f6a1acf6e83500998a3ef6a2780535c896fd1a579f32648487e903dc4"
+      "sha256": "7089e4e1a7706a7abc619279ec836d9ab356ddbc1b33e233d4936e26f3c125e6"
     },
     {
       "source": "SKILLS/build-game-backgrounds/references/schemas/background-pack-v1.schema.json",
@@ -36,7 +36,7 @@
     {
       "source": "SKILLS/build-game-backgrounds/scripts/background_pack/validation.py",
       "path": "build-game-backgrounds/scripts/background_pack/validation.py",
-      "sha256": "e6c146e908a708876c1d21630861b71228ffc988c8a8c977cc3b18606461d373"
+      "sha256": "959acf03a3615af405264a785a8bc7dbc3d2d37e9c2f307bd9ceedfad4d153ad"
     },
     {
       "source": "SKILLS/build-game-backgrounds/scripts/validate_background_pack.py",
@@ -51,7 +51,7 @@
     {
       "source": "SKILLS/build-game-ui-kits/SKILL.md",
       "path": "build-game-ui-kits/WORKFLOW.md",
-      "sha256": "23924c437d9fa716cb001e30b0d9a0cf5112d1d3d16cde32911f65bead92f42b"
+      "sha256": "7228faab2bdb7de51ec802a23bf9743261627ea43d4efbc0e7dde77de5b1f842"
     },
     {
       "source": "SKILLS/build-game-ui-kits/references/schemas/ui-kit-v1.schema.json",
@@ -71,7 +71,7 @@
     {
       "source": "SKILLS/build-game-ui-kits/scripts/ui_kit/validation.py",
       "path": "build-game-ui-kits/scripts/ui_kit/validation.py",
-      "sha256": "8379d0ddd763877716e450499634143ee5ff703abf7d2e75609e352cb3181155"
+      "sha256": "9120506598d38c41d091a7c7717b44c8699a3d6e77103b61bfe151efe42ff715"
     },
     {
       "source": "SKILLS/build-game-ui-kits/scripts/validate_ui_kit.py",
@@ -86,7 +86,7 @@
     {
       "source": "SKILLS/build-static-game-assets/SKILL.md",
       "path": "build-static-game-assets/WORKFLOW.md",
-      "sha256": "20e701286adc7f953979efd82dd65efd73a76af231f0db7d259df16316c3364c"
+      "sha256": "a3e049e46a6a491b74e71e8ad057c87c7f085922a3240cccb943a3fde4f1548f"
     },
     {
       "source": "SKILLS/build-static-game-assets/references/schemas/static-asset-pack-v1.schema.json",
@@ -121,7 +121,7 @@
     {
       "source": "SKILLS/compose-asset-mockups/SKILL.md",
       "path": "compose-asset-mockups/WORKFLOW.md",
-      "sha256": "d7c4446c41040da06d36f623f710ac7f4ff78874586a77241eaa735aa4bc95af"
+      "sha256": "cdf30c907c160cdd436530730bee9bb2b061c5a0fb295160f53f6695dcf7bc7a"
     },
     {
       "source": "SKILLS/compose-asset-mockups/references/schemas/brand-kit.schema.json",
@@ -221,7 +221,7 @@
     {
       "source": "SKILLS/spritesheet-expert/SKILL.md",
       "path": "spritesheet-expert/WORKFLOW.md",
-      "sha256": "669b63f77f60cf8d5dc733f43c3891fc15faaaed6b4803e29706c4577d2c4e61"
+      "sha256": "fea73c7589e3f55eb95db924948ccdf93aee2233f05fd629fd6e477c6ea0a816"
     },
     {
       "source": "SKILLS/spritesheet-expert/assets/motion-reference-templates/README.md",
@@ -1036,7 +1036,7 @@
     {
       "source": "SKILLS/spritesheet-expert/scripts/unpack_atlas_run.py",
       "path": "spritesheet-expert/scripts/unpack_atlas_run.py",
-      "sha256": "5f559ad3f57107f983230b805f3238760b6654470917b0f0e2e0a7e99e4cabc8"
+      "sha256": "db160bd34f719f371fcccd96cb631675149574549cfadfe7a2a2a14e11ab0641"
     },
     {
       "source": "SKILLS/spritesheet-expert/scripts/validate_item_delivery.py",

@@ -5,7 +5,7 @@ description: "Multi-family 2D asset packs: coordinate and validate when one deli
 
 # Produce 2D Assets
 
-Produce asset families with the bundled workflows, then validate one portable delivery pack. This folder includes all five family guides, scripts, schemas, assets, runtime requirements and licenses. No sibling skill installation is required. For a single family, use only its relevant bundled guide.
+Use only the affected bundled workflows. Each includes its own guide, scripts and contracts.
 
 ## Route By Asset Family
 
@@ -17,7 +17,7 @@ Produce asset families with the bundled workflows, then validate one portable de
 
 Resolve a guide's relative paths and `<skill-root>` from its own `workflows/<family>/` folder. Run its CLI by absolute path; write media and reports to the delivery root. Install only the selected family's declared runtime requirements when authorized. Image-generation tools and optional model weights remain external capabilities, not bundled credentials or skills.
 
-Execute directly for small local work. Delegate only when authorized and parallel ownership adds value. One owner per file; one coordinator for style and delivery.
+Open only the selected family guides. For existing reports, check current hashes and all blockers first. Report each family separately, including missing proof, skipped checks and non-representative sources.
 
 ## Workflow
 
@@ -49,16 +49,9 @@ Keep the report path separate from the pack document, declared leaf reports, del
 
 5. Reconcile the real pack.
    - Inspect family proof together: scale, palette, camera, density, naming, variants, ownership, licensing, presentation truth.
-   - Right proof per claim: animation playback/onion/contact, background composite plus scroll, UI state plus stretch boards, static contact/alpha, truth-labelled mockups. A single contact sheet cannot certify all families.
+   - Right proof per claim: animation playback/onion/contact, background composite plus scroll, UI states plus applicable stretch boards, static contact/alpha, truth-labelled mockups. A single contact sheet cannot certify all families.
    - Refresh affected leaf validations after input changes, update their report hashes and fingerprint pins, then rerun the aggregate. It checks declared pins and file hashes; inspect the underlying source evidence for freshness and provenance.
 
 ## Completion Contract
 
 Done when required family proof has been inspected, every required leaf report is current and passing, every required variant and deliverable exists with matching hashes, presentation is passed or deliberately absent, paths are portable, and the aggregate exits zero. Its contract check does not substitute for required visual review or operator acceptance.
-
-## Resources
-
-- `scripts/validate_asset_pack.py`: public aggregate validation CLI.
-- `scripts/assetpack/`: schema, path, dependency, and delivery validation implementation.
-- `references/schemas/`: style bible, inventory, variants, delivery manifest, and aggregate pack contracts.
-- `workflows/`: the five bundled family implementations and their source/hash manifest. Maintainers refresh them with `pnpm run sync:bundles`; `pnpm run validate:bundles` rejects drift. These maintenance commands are not needed by an installed copy.

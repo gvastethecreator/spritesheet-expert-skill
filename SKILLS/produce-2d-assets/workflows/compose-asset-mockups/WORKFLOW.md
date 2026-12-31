@@ -6,11 +6,11 @@ license: MIT
 
 # Compose Asset Mockups
 
-Derived presentations from validated assets. This folder includes the presentation preparation and validation code; upstream artifacts and their real validation reports are inputs, not installed-skill dependencies. Do not mutate sources or present reconstruction as captured gameplay. Code: [MIT notice](LICENSE); imported media keep their own license terms.
+Keep source files and their licenses intact. [MIT notice](LICENSE) covers the bundled code.
 
 ## Workflow
 
-1. Accept only pinned inputs.
+1. Check input eligibility before opening schemas. Stop at rejected inputs and list each missing pin.
    - Each asset and font must reference artifact, upstream manifest, validation report, SHA-256, license, provenance.
    - Review the owning validator's pass result and artifact coverage; report pins identify supplied bytes. Unvalidated sources return to their producer with the exact failed contract. Do not repair or regenerate them here.
    - Reject upstream reports whose production-media evidence is missing, stale, or marked non-representative. Fixture, placeholder, or reconstructed substitute cannot replace a rejected source.
@@ -41,6 +41,8 @@ python "<skill-dir>/scripts/prepare_presentation.py" --presentation "<root>/pres
    - Contact board proves layout only. Runtime-captured claims require hash-backed capture evidence; reconstructed and illustrative outputs keep truth labels visible in the contract.
    - Update presentation manifest and any runtime capture evidence. Revalidate before handing the artifacts and current report to a cross-family delivery, when requested.
 
+For an offline concept, skip the store dimensions below.
+
 ## Steam Store Targets
 
 For `output_profile: store` aimed at Steam, set `canvas` to the exact size. Steamworks rejects other dimensions. Verified 2026-11-17 against `partner.steamgames.com/doc/store/assets/standard`, `/libraryassets` and `/rules`. Recheck before a real submission.
@@ -65,9 +67,3 @@ For `output_profile: store` aimed at Steam, set `canvas` to the exact size. Stea
 ## Completion Contract
 
 Done: preparation exit 0; all imports hash-verified; every output belongs to a declared composition; licenses and provenance complete; truth labels honest; mockups inspected.
-
-## Resources
-
-- `scripts/prepare_presentation.py`: validation, sealing, and import CLI.
-- `scripts/presentation_pipeline/`: contract and content-addressed preparation.
-- `references/schemas/`: presentation, brief, composition, evidence, inventory, license, provenance, and manifest contracts.

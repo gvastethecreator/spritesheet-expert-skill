@@ -212,9 +212,9 @@ def test_ui_cli_writes_current_atomic_proof_report(tmp_path: Path) -> None:
     assert report["ok"] is True
     assert report["representative"] is False
     assert report["state_board"]["path"] == "qa/ui-state-board.png"
-    assert report["stretch_board"]["path"] == "qa/ui-nine-slice.png"
+    assert report["stretch_board"] is None
     assert report["state_board"]["sha256"] == sha256(state_board.read_bytes()).hexdigest()
-    assert report["stretch_board"]["sha256"] == sha256(stretch_board.read_bytes()).hexdigest()
+    assert not stretch_board.exists()
     assert not list((tmp_path / "qa").glob(".*.tmp"))
 
 

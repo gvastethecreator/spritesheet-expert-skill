@@ -261,7 +261,7 @@ def test_unpack_sources_use_one_snapshot_for_pixels_and_provenance(tmp_path: Pat
         assert read_bytes(source) != original
 
 
-def test_unpack_grid_preserves_interior_empty_positions() -> None:
+def test_unpack_grid_preserves_interior_empty_positions(tmp_path: Path) -> None:
     from unpack_atlas_run import grid_layout
     image = Image.new("RGBA", (64, 32), (0, 0, 0, 0))
     image.paste((120, 70, 30, 255), (0, 0, 16, 16))
@@ -270,3 +270,17 @@ def test_unpack_grid_preserves_interior_empty_positions() -> None:
     assert cell == (16, 16)
     assert states[0]["rects"] == [(0, 0, 16, 16), (16, 0, 16, 16), (32, 0, 16, 16), (48, 0, 16, 16)]
     assert states[1]["rects"] == [(0, 16, 16, 16), (16, 16, 16, 16), (32, 16, 16, 16), (48, 16, 16, 16)]
+
+    source, out = tmp_path / "atlas.png", tmp_path / "split"
+    image.putpixel((22, 2), (12, 34, 56, 0))
+    image.save(source)
+    result = run_unpack("--atlas", str(source), "--grid", "4x2", "--split-only", "--out-dir", str(out))
+    assert result.returncode == 0, result.stderr
+    mapping = json.loads((out / "map.json").read_text(encoding="utf-8"))
+    assert [entry["rect"] for entry in mapping["frames"]] == [list(r) for row in states for r in row["rects"]]
+    restored = Image.new("RGBA", tuple(mapping["size"]))
+    for entry in mapping["frames"]:
+        with Image.open(out / entry["file"]) as tile:
+            assert tile.size == cell
+            restored.paste(tile, tuple(entry["rect"][:2]))
+    assert restored.tobytes() == image.tobytes()

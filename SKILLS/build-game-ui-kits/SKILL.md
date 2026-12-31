@@ -11,8 +11,8 @@ Create a portable raster family with explicit components, tokens, densities, sta
 ## Workflow
 
 1. Define components, intended sizes/densities, required states, stretch regions, color tokens and style fingerprint. Use the state keys supported by [the schema](references/schemas/ui-kit-v1.schema.json). A missing state contract needs a decision; do not silently rename it to a different behavior. Done when the requested controls and state coverage are explicit.
-2. Import approved art or use the available image tool, with Imagegen as the default and Grok stills only when explicitly selected. Keep the exact request, provider result and selected bytes, then fill the bundled schema's provenance fields. No separate skill is required. `$imagegen` and the Grok Imagine CLI are optional client tools; a paid Grok run requires a reviewed dry run and current-task consent. Without generation access, use approved imports or record the missing provider. Keep real provenance on every state/density variant. A fixture tests geometry, not production media. Deterministic tools may prepare and validate assets; they must not draw replacement production UI. Done when current source paths and hashes identify the actual art.
-3. Preserve accepted identity, text/icon geometry and valid native alpha. For a necessary matte, use flat gray, black, or white. Do not request new green, blue, cyan, or magenta chroma. Use a reviewed cutout when neutral subject colors make removal ambiguous. BiRefNet/BEN2 comparison requires that scope; it does not justify replacing good native alpha. Regenerate a failed semantic state from the accepted provider base instead of procedurally repainting production UI. Done when every required state is actually distinct where its behavior requires it and all art is below the kit root.
+2. For supplied UI states, preserve original files, hashes and provenance on every state/density variant. Preserve even one-pixel state shifts. Check at native size. Require stretch proof only for declared slices.
+3. Only for new art, keep the exact request and provider result. `$imagegen` is optional. Grok Imagine requires explicit selection. Paid calls require a reviewed dry run and current consent. Never use paid calls in tests. Code must not draw replacement production UI. Keep valid alpha. If necessary use flat gray, black, or white and a reviewed cutout. Use BiRefNet/BEN2 only within scope. Avoid new green, blue, cyan, or magenta chroma.
 4. Write `ui-kit.json` and run the installed skill's CLI from any working directory:
 
    ```powershell
@@ -32,16 +32,10 @@ Plan sizes and states against these before generating; the validator rejects eac
 - Token contrast is the WCAG 2 ratio of `tokens.foreground` against `tokens.background` (`#RRGGBB`). Set `minimum_contrast` to at least 4.5 for body text, or 3 for large text and non-text UI. The check reads only the two tokens, never the rendered art.
 - Paths are relative POSIX paths inside the kit root: no `\`, `:`, leading `/`, `..`, trailing dot or space, or Windows reserved names. `grok-imagine-image` variants require `provider_record` (`path`, `sha256`) inside the kit root; `verification_status` is always `verified`.
 
-## Validator and proof scope
+## Handoff
 
-The CLI writes `qa/ui-kit-report.json`, `qa/ui-state-board.png` and `qa/ui-nine-slice.png`. Each replacement is atomic individually. Path-preflight errors emit stdout JSON without writing a report; other contract failures may replace the diagnostic report while retaining old proof images. This is not a transaction, and operational failures can leave a mixed set. Verify the final hashes and current result.
+Use `qa/ui-kit-report.json` and `qa/ui-state-board.png`. The state board proves state/density comparison at thumbnail scale. Inspect native sizes separately. Token contrast cannot establish rendered accessibility. Stretch proof covers density 1 and the first required state. Use `qa/ui-nine-slice.png` only when named in this report. A null `stretch_board` supplies no evidence. Check remaining applicable states and densities.
 
-The state board fits variants into thumbnail cells. Contrast is calculated from declared foreground/background tokens, not measured from rasterized text or every state image. The helper's stretch board uses density 1 and the first required state where applicable. An empty placeholder or an unrendered required variant is not stretch proof. Mark truly inapplicable checks as such; supply the missing applicable stretch/state evidence before claiming completion.
-
-`representative` reflects non-fixture provenance declarations. Hash checks bind bytes and supplied records; they do not independently prove authorship, art rights, acceptable cutout quality or complete accessibility. Keep actual visual inspection and relevant runtime/input proof when the requested delivery includes it.
-
-## Completion
-
-Require a current successful report, matching source/proof hashes, portable paths, valid provenance, all required states/densities and inspected applicable boards. A fixture pass or token contrast value is not production-art or whole-control approval. Preserve accepted sources and useful proof; cleanup needs the project's authority.
+Require a passing current report. Verify source and proof hashes, rights and provenance. Files update individually. A failed run can leave older previews behind or emit only stdout. The `representative` flag reflects declared inputs. Fixtures never establish production readiness. Report missing evidence and untested runtime behavior.
 
 [validation module](scripts/ui_kit/validation.py) owns the validator/rendering. The bundled MIT [LICENSE](LICENSE) is for the skill code, not a substitute for the source-art rights record.

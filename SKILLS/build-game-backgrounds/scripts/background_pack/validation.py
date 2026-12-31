@@ -291,5 +291,9 @@ def validate_background_pack(
         "composite": composite_record,
         "scroll_preview": scroll_record,
         "errors": [],
-        "warnings": [],
+        "warnings": [
+            f"{item['id']}: inspect a full wrap for split landmarks and repeated focal objects. "
+            "Matching edge pixels and the short scroll sample cannot prove continuity."
+            for item in records if item["repeat_x"] and item["parallax_x"] > 0
+        ],
     }

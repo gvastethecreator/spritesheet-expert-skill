@@ -283,9 +283,9 @@ def validate_ui_kit(
     if state_board is not None and state_board_target is not None:
         state_board["path"] = state_board_target.relative_to(root).as_posix()
     stretch_board = None
-    if stretch_board_target:
-        width = max(image.width for _id, image in stretch_records) if stretch_records else 1
-        height = sum(image.height + 20 for _id, image in stretch_records) or 1
+    if stretch_board_target and stretch_records:
+        width = max(image.width for _id, image in stretch_records)
+        height = sum(image.height + 20 for _id, image in stretch_records)
         board = Image.new("RGBA", (width, height), (24, 24, 28, 255))
         draw = ImageDraw.Draw(board)
         y = 0
