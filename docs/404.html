@@ -3,59 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex">
-<title>404 · Page not found</title>
-<link rel="icon" href="data:,">
-<script>
-(() => {
-  const root = "/spritesheet-expert-skill/";
-  const key = "language:" + "/spritesheet-expert-skill/";
-  let saved;
-  try { saved = localStorage.getItem(key); } catch {}
-  const preferred = saved || (navigator.languages || [navigator.language])
-    .map(tag => tag.split("-")[0].toLowerCase())
-    .find(lang => lang === "en" || lang === "es");
-  document.documentElement.lang = location.pathname.startsWith("/spritesheet-expert-skill/es/") || preferred === "es" ? "es" : "en";
-  const robot = navigator.webdriver || /bot|crawler|spider|slurp|bingpreview|facebookexternalhit|lighthouse|google|yandex/i.test(navigator.userAgent);
-  if (!robot && new URLSearchParams(location.search).get("lang") !== "en" && location.pathname === root && preferred === "es") {
-    location.replace("/spritesheet-expert-skill/es/" + location.search + location.hash);
-  }
-  document.addEventListener("click", event => {
-    const link = event.target.closest("a[data-language]");
-    if (!link) return;
-    const target = new URL(link.href);
-    target.search = location.search;
-    target.hash = location.hash;
-    target.searchParams.delete("lang");
-    try { localStorage.setItem(key, link.dataset.language); }
-    catch { target.searchParams.set("lang", link.dataset.language); }
-    link.href = target.href;
-  });
-})();
-</script>
-<style>
-body {background:#111;color:#eee;font:18px/1.5 system-ui;margin:12vh auto;width:min(88%,42rem)}
-a {color:inherit}
-.languages { display:flex; align-items:center; flex:none; font:12px/1 Arial,sans-serif; letter-spacing:normal; }
-.languages a { display:grid; place-items:center; min-width:32px; min-height:44px; font:inherit; color:inherit; opacity:.7; text-decoration:none; }
-.languages a:is([aria-current],:hover,:focus-visible) { opacity:1; text-decoration:underline; text-underline-offset:4px; }
-html:lang(es) main:lang(en),html:lang(en) main:lang(es) {display:none}
-</style>
+<title>Spritesheet Expert</title>
+<meta name="description" content="Six agent skills for 2D game art: cut loose items into an atlas, line up animation frames, build backgrounds, props and interface kits.">
+<meta http-equiv="refresh" content="0; url=https://spritesheet-expert.gvaste.dev/">
+<link rel="canonical" href="https://spritesheet-expert.gvaste.dev/">
+<meta property="og:title" content="Spritesheet Expert">
+<meta property="og:description" content="Six agent skills for 2D game art: cut loose items into an atlas, line up animation frames, build backgrounds, props and interface kits.">
+<meta property="og:url" content="https://spritesheet-expert.gvaste.dev/">
+<meta property="og:image" content="https://spritesheet-expert.gvaste.dev/spritesheet-expert.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<style>body { margin: 0; min-height: 100vh; display: grid; place-content: center; text-align: center; background: #111; color: #ddd; font: 18px/1.5 system-ui, sans-serif; } a { color: #fff; }</style>
 </head>
 <body>
-<div class="languages" role="navigation" aria-label="Language">
-  <a href="/spritesheet-expert-skill/" data-language="en" lang="en" hreflang="en" aria-current="page">EN</a> /
-  <a href="/spritesheet-expert-skill/es/" data-language="es" lang="es" hreflang="es">ES</a>
-</div>
-<main lang="en"><h1>404 · Page not found</h1><a href="/spritesheet-expert-skill/">Back to home</a></main>
-<main lang="es"><h1>404 · No encontramos la página</h1><a href="/spritesheet-expert-skill/es/">Volvé al inicio</a></main>
-<script>
-if (document.documentElement.lang === "es") {
-  document.title = "404 · No encontramos la página";
-  document.querySelector(".languages").ariaLabel = "Idioma";
-  document.querySelector('[data-language=en]').removeAttribute("aria-current");
-  document.querySelector('[data-language=es]').setAttribute("aria-current", "page");
-}
-</script>
+<p>Spritesheet Expert is now at <a href="https://spritesheet-expert.gvaste.dev/">spritesheet-expert.gvaste.dev</a></p>
 </body>
 </html>

@@ -3,7 +3,7 @@
 ## Unreleased
 
 - Open or drop a run folder in Delivery Lab. Inspect verified sprites side by side, trace them to their source and compare their pivots. Draft checks stay separate from approval.
-- Compare six punch frames on the project site and pick a job to see its output and commands.
+- New project site at https://spritesheet-expert.gvaste.dev/. The old address leads there.
 - Bundle Instrument Sans and Martian Mono with the shared dark and light review themes.
 
 ## 2026-10-31

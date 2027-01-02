@@ -7,7 +7,7 @@
 <p align="center"><strong>Generated art in. Checked game assets out.</strong></p>
 
 <p align="center">
-  <a href="https://gvastethecreator.github.io/spritesheet-expert-skill/">Project site</a> ·
+  <a href="https://spritesheet-expert.gvaste.dev/">Project site</a> ·
   <a href="#install">Install</a> ·
   <a href="#skills">Skills</a> ·
   <a href="#examples">Examples</a> ·
@@ -163,10 +163,10 @@ reviews separately.
 
 <img src="assets/delivery-lab.webp" alt="Delivery Lab showing the packed atlas, the selected shoe and all ten items on the shelf" width="960" />
 
-The [project site](https://gvastethecreator.github.io/spritesheet-expert-skill/)
-lets you compare a broken punch row with the redrawn frames.
+On the [project site](https://spritesheet-expert.gvaste.dev/) you can cut a loose
+sheet into an atlas, line up a sword lunge and play the finished scene.
 
-<img src="assets/punch-row.webp" alt="Four of six frames marked for review, including a missing punch and a cropped glove" width="960" />
+<a href="https://spritesheet-expert.gvaste.dev/"><img src="https://spritesheet-expert.gvaste.dev/spritesheet-expert.jpg" alt="A horned helmet, cut along its edge, comes out of an atlas of painted items" width="960" /></a>
 
 ### Static assets, backgrounds and UI kits
 
